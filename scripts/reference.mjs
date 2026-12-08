@@ -9,4 +9,4 @@ for(const [name,text]of [['tools.json',schemas],['TOOLS.md',markdown]]){
  if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==text)throw Error('Regenerate docs/'+name)}
  else fs.writeFileSync(file,text);
 }
-console.log('23-tool reference '+(process.argv.includes('--check')?'verified':'generated'));
+console.log(tools.length+'-tool reference '+(process.argv.includes('--check')?'verified':'generated'));
