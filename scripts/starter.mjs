@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,17 +14,48 @@ export function createStarter(args) {
   const parent=fs.realpathSync(path.dirname(args.directory));
   if(parent.includes('/.chatgpt-projects/')&&parent.split(path.sep).includes('sources')) throw Error('Synced project sources are read-only');
   const directory=path.join(parent,path.basename(args.directory));
-  fs.mkdirSync(directory,{mode:0o700}); // Exclusive: existing project is never overwritten.
   const config={version:1,name:args.name,bundleID:args.bundleID,platform:args.platform,
-    engine:args.platform==='macos'?'macos-swift':'xtool-ios'};
-  fs.mkdirSync(path.join(directory,'Sources',args.name),{recursive:true});
-  for (const file of nativeFiles) fs.writeFileSync(path.join(directory,'Sources',args.name,file),fs.readFileSync(new URL('../templates/native/'+file,import.meta.url)),{flag:'wx'});
-  fs.writeFileSync(path.join(directory,'NATIVE-KIT.md'),fs.readFileSync(new URL('../docs/NATIVE-KIT.md',import.meta.url)),{flag:'wx'});
-  fs.writeFileSync(path.join(directory,'blueprint.json'),JSON.stringify(config,null,2)+'\n',{flag:'wx'});
+    engine:args.platform==='macos'?'macos-swift':'xtool-ios',
+    ...(args.platform==='macos'?{macBuildDriver:'swiftpm'}:{})};
   const product=args.platform==='ios'?'library':'executable',target=args.platform==='ios'?'target':'executableTarget';
-  fs.writeFileSync(path.join(directory,'Package.swift'),`// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "${args.name}", platforms: [.macOS(.v15), .iOS(.v17)], products: [.${product}(name: "${args.name}", targets: ["${args.name}"])], targets: [.${target}(name: "${args.name}")])\n`,{flag:'wx'});
-  if(args.platform==='ios') fs.writeFileSync(path.join(directory,'xtool.yml'),`version: 1\nbundleID: ${args.bundleID}\nskipLSP: true\n`,{flag:'wx'});
-  fs.writeFileSync(path.join(directory,'.gitignore'),'.build/\n.apple-blueprint/\nxtool/\n',{flag:'wx'});
-  fs.writeFileSync(path.join(directory,'DESIGN-ACCEPTANCE.md'),'# Native acceptance checks\n\n- [ ] Light and dark appearance\n- [ ] Large text without clipping\n- [ ] Keyboard navigation and visible focus\n- [ ] VoiceOver labels and reading order\n- [ ] Reduce Motion respected\n- [ ] Narrow and wide layouts\n- [ ] Ready, loading, empty and retry states\n\nGenerated source is not a visual or device pass. The controls are a local demonstration, not a connected build dashboard.\n',{flag:'wx'});
-  return {status:'created',directory,config,compiled:false,visualAcceptance:'not-tested'};
+  const packageSource = `// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "${args.name}", platforms: [.macOS(.v15), .iOS(.v17)], products: [.${product}(name: "${args.name}", targets: ["${args.name}"])], targets: [.${target}(name: "${args.name}")])\n`;
+  const files = new Map([
+    ...nativeFiles.map(file => [
+      `Sources/${args.name}/${file}`,
+      fs.readFileSync(new URL('../templates/native/'+file, import.meta.url)),
+    ]),
+    ['NATIVE-KIT.md', fs.readFileSync(new URL('../docs/NATIVE-KIT.md', import.meta.url))],
+    ['blueprint.json', JSON.stringify(config, null, 2)+'\n'],
+    ['Package.swift', packageSource],
+    ['.gitignore', '.build/\n.apple-blueprint/\nxtool/\n'],
+    ['DESIGN-ACCEPTANCE.md', '# Native acceptance checks\n\n- [ ] Light and dark appearance\n- [ ] Large text and narrow layouts\n- [ ] Keyboard focus and VoiceOver labels\n- [ ] Reduce Motion\n- [ ] Save and relaunch\n- [ ] Search, favorites and empty results\n- [ ] Cancel an edit and confirm deletion on sample data\n'],
+  ]);
+  if (args.platform==='ios') files.set('xtool.yml', `version: 1\nbundleID: ${args.bundleID}\nskipLSP: true\n`);
+  const inventory = [...files].map(([file, content]) => ({
+    path: file,
+    bytes: Buffer.byteLength(content),
+    sha256: createHash('sha256').update(content).digest('hex'),
+  }));
+  const plan = {directory, config, files: inventory};
+  const planSHA256 = createHash('sha256').update(JSON.stringify(plan)).digest('hex');
+
+  try {
+    fs.lstatSync(directory);
+    throw Error('Destination already exists; choose a new directory');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  if (args.dryRun) return {status:'planned', ...plan, planSHA256};
+  if (args.expectedPlanSHA256 && args.expectedPlanSHA256.toLowerCase() !== planSHA256)
+    throw Error('Scaffold plan changed; generate and review a fresh plan');
+
+  // Exclusive creation also fences another caller arriving after the existence check.
+  fs.mkdirSync(directory, {mode:0o700});
+  try {
+    fs.mkdirSync(path.join(directory,'Sources',args.name), {recursive:true});
+    for (const [file, content] of files) fs.writeFileSync(path.join(directory,file), content, {flag:'wx'});
+  } catch (error) {
+    throw Error(`Scaffold incomplete at ${directory}: ${error.message}. Review the partial output before retrying.`);
+  }
+  return {status:'created', directory, config, planSHA256, fileCount:inventory.length, compiled:false, visualAcceptance:'not-tested'};
 }

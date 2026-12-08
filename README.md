@@ -14,7 +14,7 @@ It is a good fit for:
 
 - **App creators:** turn a small, clear idea into a native project you can open and refine with an agent.
 - **Apple developers:** keep your existing source and architecture while adding explicit local build and verification steps.
-- **Agent builders:** compose 24 structured tools through stdio MCP or a local JavaScript API.
+- **Agent builders:** compose 25 structured tools through stdio MCP or a local JavaScript API.
 
 ## A clearer way into native development
 
@@ -39,11 +39,23 @@ sh bin/ringox guide --topic hosts
 
 The same guides are callable through **`ringox_guide`** in MCP and JavaScript. The kit response includes a machine-readable component/token catalog. [Design contract](docs/NATIVE-KIT.md) · [Token catalog](docs/native-kit.json) · [Source](templates/native)
 
+[Verify Fieldnotes tags with the RF² bridge](docs/RF2-TAGS.md)
+
 ## Develop from Linux and Windows, too
 
 xtool supports iOS development from Linux and Windows through WSL. Generate the RingoX SwiftPM iOS starter, then follow the official xtool SDK/build/device workflow on that host. RingoX's guarded build/install route is qualified on macOS; Linux/WSL execution remains a separate qualification step. Native Windows shell/cache execution is not claimed. Mac visual acceptance requires a Mac.
 
 [Linux & Windows walkthrough →](docs/HOSTS.md) · [Upstream xtool setup](https://xtool.sh/documentation/xtool/installation-linux/)
+
+## See what the starter will create
+
+```sh
+sh bin/ringox create --directory "$PWD/Fieldnotes" --name Fieldnotes --bundleID com.example.fieldnotes --platform macos --dryRun true
+```
+
+Review the generated file list, then rerun with `--expectedPlanSHA256` and the returned digest in place of `--dryRun true`. The original one-command creation is also available. This works through the CLI, MCP, and JavaScript API.
+
+[Ten upstream projects and what RingoX learned](docs/ECOSYSTEM.md)
 
 ## Your first useful session
 
@@ -112,13 +124,13 @@ The JavaScript client and CLI share the MCP tool dispatcher’s input validation
 | Start a native app | Create a new SwiftUI project; inspect tools; review plan; build; verify; launch. |
 | Work on an existing app | Inspect configuration and source; keep its architecture; describe the reviewed Xcode target in `blueprint.json`. |
 | Renew an iPhone app carefully | Check exact bundle/team/profile, snapshot the selected container, install explicitly, compare preservation evidence. |
-| Give an agent useful functions | Connect 24 tools with descriptions, parameter schemas and explicit operation boundaries. |
+| Give an agent useful functions | Connect 25 tools with descriptions, parameter schemas and explicit operation boundaries. |
 | Avoid repeating a completed build | Inspect supported interrupted runs and adopt only a checked retained result. |
 | Understand build storage | Route selected generated output through CachePlus and inspect recorded allocation in the local workbench. |
 | Review data and access changes | Compare protected-app metadata, container inventories and entitlement keys; verify a local restore plan. |
 | Prepare a reviewed public release | Export an explicit local file allowlist and review it before publishing. |
 
-[All 24 tools and their parameters →](docs/TOOLS.md)
+[All 25 tools and their parameters →](docs/TOOLS.md)
 
 ## Skills that help shape the app
 

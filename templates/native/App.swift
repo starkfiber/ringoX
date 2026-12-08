@@ -25,10 +25,14 @@ struct WorkspaceView: View {
     @EnvironmentObject private var store: WorkspaceStore
     @State private var selection: UUID?
     @State private var favorites = false
+    @State private var selectedTag: String?
     @State private var search = ""
     @State private var adding = false
     @State private var storageWarningDismissed = false
-    private var visible: [WorkspaceItem] { WorkspaceCodec.filtered(store.items, query: search, favorites: favorites) }
+    private var tags: [String] { Set(store.items.flatMap { $0.tags ?? [] }).sorted() }
+    private var visible: [WorkspaceItem] {
+        WorkspaceCodec.filtered(store.items, query: search, favorites: favorites, tag: selectedTag)
+    }
 
     var body: some View {
         Group {
@@ -61,12 +65,19 @@ struct WorkspaceView: View {
                         .font(.subheadline).foregroundStyle(.secondary)
                 }.padding(.vertical, 16)
                 Toggle("Favorites only", isOn: $favorites)
+                Picker("Tag", selection: $selectedTag) {
+                    Text("All tags").tag(nil as String?)
+                    ForEach(tags, id: \.self) { tag in Text(tag).tag(Optional(tag)) }
+                }.accessibilityIdentifier("workspace.tag-filter")
             }
             Section("Library") {
                 if visible.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        Label(search.isEmpty ? "A fresh page" : "No matching items", systemImage: "tray")
-                        Text(search.isEmpty ? "Add an item, or switch off Favorites only." : "Try a different title, note or category.").font(.subheadline).foregroundStyle(.secondary)
+                        Label(store.items.isEmpty ? "A fresh page" : "No matching items", systemImage: "tray")
+                        Text(store.items.isEmpty ? "Add your first note." : "Clear the search or change the tag and favorites filters.").font(.subheadline).foregroundStyle(.secondary)
+                        if !store.items.isEmpty {
+                            Button("Clear filters") { search = ""; selectedTag = nil; favorites = false }
+                        }
                         Button("New item") { adding = true }
                     }.padding(.vertical, 16)
                 }
@@ -80,7 +91,10 @@ struct WorkspaceView: View {
             }
         }
         .navigationTitle("Fieldnotes")
-        .searchable(text: $search, prompt: "Title, note or category")
+        .searchable(text: $search, prompt: "Title, note, category or tag")
+        .onChange(of: tags) { _, available in
+            if let selectedTag, !available.contains(selectedTag) { self.selectedTag = nil }
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("New item", systemImage: "plus") { adding = true }.accessibilityIdentifier("workspace.add")

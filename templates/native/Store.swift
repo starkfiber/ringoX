@@ -21,6 +21,7 @@ final class WorkspaceStore: ObservableObject {
         var updated = item
         updated.title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !updated.title.isEmpty, storageError == nil else { return false }
+        updated.tags = WorkspaceCodec.normalizedTags(updated.tags ?? [])
         updated.updatedAt = Date()
         if let index = next.firstIndex(where: { $0.id == item.id }) { next[index] = updated }
         else { next.insert(updated, at: 0) }

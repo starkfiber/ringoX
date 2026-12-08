@@ -4,6 +4,12 @@ struct ItemEditor: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: WorkspaceStore
     @State var item: WorkspaceItem
+    @State private var tagText: String
+
+    init(item: WorkspaceItem) {
+        _item = State(initialValue: item)
+        _tagText = State(initialValue: (item.tags ?? []).joined(separator: ", "))
+    }
     var body: some View {
         NavigationStack {
             Form {
@@ -13,6 +19,8 @@ struct ItemEditor: View {
                     TextEditor(text: $item.note).frame(minHeight: 140).accessibilityLabel("Notes")
                 }
                 Section("Organization") {
+                    TextField("Tags", text: $tagText).accessibilityIdentifier("item.tags")
+                    Text("Separate tags with commas. Up to 12 tags per note.").font(.caption).foregroundStyle(.secondary)
                     Toggle("Favorite", isOn: $item.isFavorite)
                     Toggle("Completed", isOn: $item.isComplete)
                 }
@@ -21,7 +29,11 @@ struct ItemEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { if store.save(item) { dismiss() } }
+                    Button("Save") {
+                        var edited = item
+                        edited.tags = tagText.components(separatedBy: ",")
+                        if store.save(edited) { dismiss() }
+                    }
                         .disabled(item.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.storageError != nil)
                         .accessibilityIdentifier("item.save")
                 }

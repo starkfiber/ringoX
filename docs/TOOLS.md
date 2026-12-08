@@ -2,6 +2,17 @@
 
 All tools share input validation across CLI, MCP and the local JavaScript client. Call `sh bin/ringox tools` for schemas. Complex inputs use one JSON object. Mutating operations require a reviewed target; annotations do not replace authorization.
 
+## ringox_rf2_tag_check
+
+Verify a bounded native tag-query result with a configured RF² executable. Supply a 0/1 mask from the filter; note contents and paths are not inputs.
+
+Read-only operation.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| matches | string | yes |
+| expectedCount | integer | yes |
+
 ## ringox_guide
 
 Read a bundled native UI kit, host setup or integration guide. Local read-only content; no network, build or device mutation.
@@ -188,7 +199,7 @@ Read-only operation.
 
 ## apple_create_app
 
-Create a new original SwiftUI starter with semantic styling and ready/loading/empty/error states. Never overwrites a directory. Not compiled or visually verified by this operation.
+Preview or create the Fieldnotes SwiftUI starter in a new directory. Use dryRun to inspect the exact files and expectedPlanSHA256 to bind creation to that plan. Compilation is a separate tool.
 
 May create local output or change an explicitly selected target.
 
@@ -198,6 +209,8 @@ May create local output or change an explicitly selected target.
 | name | string | yes |
 | bundleID | string | yes |
 | platform | string (macos, ios) | yes |
+| dryRun | boolean | no |
+| expectedPlanSHA256 | string | no |
 
 ## apple_build_plan
 

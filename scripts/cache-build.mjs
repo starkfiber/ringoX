@@ -72,12 +72,33 @@ async function main() {
   }
   try {
     if(plan.config.engine==='macos-swift') {
-      const sources=[];function scan(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())scan(p);else if(e.isFile()&&p.endsWith('.swift'))sources.push(p);}}
-      scan(path.join(plan.project,'Sources'));
-      if(!sources.length) throw Error('No Swift source files');
-      artifact=path.join(output,`${plan.config.name}.app`);const contents=path.join(artifact,'Contents');fs.mkdirSync(path.join(contents,'MacOS'),{recursive:true});
+      artifact=path.join(output,`${plan.config.name}.app`);
+      const contents=path.join(artifact,'Contents');
+      fs.mkdirSync(path.join(contents,'MacOS'),{recursive:true});
       const binary=path.join(contents,'MacOS',plan.config.name);
-      await execute('/usr/bin/xcrun',['swiftc','-parse-as-library','-target',`${process.arch==='arm64'?'arm64':'x86_64'}-apple-macos15.0`,...sources,'-module-cache-path',path.join(cache,'swift-modules'),'-o',binary,...(plan.configuration==='release'?['-O']:['-Onone','-g'])]);
+      if(plan.buildDriver==='swiftpm') {
+        const scratch=path.join(cache,'mac-swiftpm');
+        fs.mkdirSync(scratch,{recursive:true});
+        if(fs.realpathSync(scratch)!==scratch)throw Error('Unsafe SwiftPM cache path');
+        await execute('/usr/bin/xcrun',['swift','build','--scratch-path',scratch,
+          '--configuration',plan.configuration,'--product',plan.config.name,'--disable-automatic-resolution']);
+        const product=fs.realpathSync(path.join(scratch,plan.configuration,plan.config.name));
+        if(!product.startsWith(scratch+path.sep)||!fs.statSync(product).isFile())throw Error('SwiftPM product is outside the build cache');
+        fs.copyFileSync(product,binary,fs.constants.COPYFILE_EXCL);
+      } else {
+        const sources=[];
+        function scan(dir){
+          for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+            const file=path.join(dir,entry.name);
+            if(entry.isDirectory())scan(file);
+            else if(entry.isFile()&&file.endsWith('.swift'))sources.push(file);
+          }
+        }
+        scan(path.join(plan.project,'Sources'));
+        if(!sources.length)throw Error('No Swift source files');
+        await execute('/usr/bin/xcrun',['swiftc','-parse-as-library','-target',`${process.arch==='arm64'?'arm64':'x86_64'}-apple-macos15.0`,
+          ...sources,'-module-cache-path',path.join(cache,'swift-modules'),'-o',binary,...(plan.configuration==='release'?['-O']:['-Onone','-g'])]);
+      }
       fs.writeFileSync(path.join(contents,'Info.plist'),`<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>${plan.config.bundleID}</string><key>CFBundleExecutable</key><string>${plan.config.name}</string><key>CFBundleName</key><string>${plan.config.name}</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string><key>NSHighResolutionCapable</key><true/></dict></plist>`);
       await execute('/usr/bin/codesign',['--force','--sign','-',artifact]);
       await execute('/usr/bin/codesign',['--verify','--strict',artifact]);
@@ -121,7 +142,7 @@ async function main() {
     cleanupLinks();
     const after=sourceFingerprint(plan.project);
     if(!sameInputs(after,plan.fingerprint)) throw Error('Project inputs changed during build; no stable-source success claimed');
-    receipt={status:'built',engine:plan.config.engine,output,artifact,artifactContent:artifact?sourceFingerprint(artifact,{ignoreBuildDirectories:false}):null,commands,source:after,signing:plan.config.engine==='macos-swift'?'ad-hoc-local':plan.sign?(plan.config.engine==='xtool-ios'?'xtool-identity-rewrite':'xcode-development'):'unsigned',visualAcceptance:'not-tested'};
+    receipt={status:'built',engine:plan.config.engine,buildDriver:plan.buildDriver,output,artifact,artifactContent:artifact?sourceFingerprint(artifact,{ignoreBuildDirectories:false}):null,commands,source:after,signing:plan.config.engine==='macos-swift'?'ad-hoc-local':plan.sign?(plan.config.engine==='xtool-ios'?'xtool-identity-rewrite':'xcode-development'):'unsigned',visualAcceptance:'not-tested'};
     if(plan.retainArtifact) {
       if(!artifact||!artifact.endsWith('.app'))throw Error('Only a packaged app can be retained');
       const relative=`.apple-blueprint/artifacts/${path.basename(path.dirname(request))}/${path.basename(artifact)}`;

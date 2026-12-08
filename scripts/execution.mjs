@@ -118,6 +118,13 @@ function configFor(project) {
   requireString(c.bundleID,'bundleID',/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/);
   if(!['macos-swift','xtool-ios','xcode'].includes(c.engine)) throw Error('Unsupported engine');
   if(c.engine==='macos-swift' && c.platform!=='macos') throw Error('macos-swift requires macos');
+  if(c.macBuildDriver!==undefined) {
+    if(c.engine!=='macos-swift'||!['swiftc','swiftpm'].includes(c.macBuildDriver)) throw Error('Invalid Mac build driver');
+    if(c.macBuildDriver==='swiftpm') {
+      const manifest=assertWritableTree(project,'Package.swift');
+      if(!fs.statSync(manifest,{throwIfNoEntry:false})?.isFile()) throw Error('SwiftPM requires Package.swift');
+    }
+  }
   if(c.engine==='xtool-ios' && c.platform!=='ios') throw Error('xtool-ios requires ios');
   if(!['macos','ios','ios-simulator'].includes(c.platform)) throw Error('Unsupported platform');
   if(c.engine==='xcode') {
@@ -181,10 +188,11 @@ export function planBuild(args,{tools,free=physicalFree(),cacheStatus}={}) {
   }
   assertWritableTree(project,'.apple-blueprint');
   const fingerprint=sourceFingerprint(project);
-  return {version:VERSION,project,config,configuration,sign:args.sign??false,retainArtifact:args.retainArtifact??false,fingerprint,
+  return {version:VERSION,project,config,configuration,buildDriver:config.engine==='macos-swift'?(config.macBuildDriver??'swiftc'):config.engine,sign:args.sign??false,retainArtifact:args.retainArtifact??false,fingerprint,
     freeGiB:Number((free/1024**3).toFixed(2)),ready:gates.length===0,gates,
     cacheLabel:`apple-${crypto.createHash('sha256').update(project).digest('hex').slice(0,16)}`,
-    warnings:args.sign?['xtool signing rewrites bundle identity; signing is not permission to replace an existing app']:[],
+    warnings:[...(args.sign?['Review the signed artifact identity before installing']:[]),
+      ...(config.macBuildDriver==='swiftpm'?['SwiftPM evaluates Package.swift and can execute declared build plugins. Review the package before building.']:[])],
     network:config.engine==='xtool-ios'?'Apple SDK/account access may be required; no source upload is requested':'No automatic provisioning updates',
     policy:POLICY,admission:policy?{minimumFreeGiB:12,maximumJobGiB:4,authorization:policy.authorization,expiresAt:policy.expiresAt}:null};
 }
@@ -250,7 +258,7 @@ export function designReview(args) {
     visualAcceptance:'not-tested',note:'No aesthetic score or accessibility pass is inferred from source patterns.'};
 }
 export function dispatchExecution(name,args,context={}) {
-  const keys={apple_recover_build:['project','confirmRecover'],apple_doctor:[],apple_create_app:['directory','name','bundleID','platform'],apple_build_plan:['project','configuration','sign','retainArtifact'],apple_build:['project','configuration','sign','retainArtifact'],apple_devices:[],apple_design_review:['project'],apple_verify_app:['app'],apple_install:['app','expectedBundleID','expectedTeamID','udid','backend','confirmInstall','project','update'],apple_launch:['platform','app','bundleID','udid']}[name];
+  const keys={apple_recover_build:['project','confirmRecover'],apple_doctor:[],apple_create_app:['directory','name','bundleID','platform','dryRun','expectedPlanSHA256'],apple_build_plan:['project','configuration','sign','retainArtifact'],apple_build:['project','configuration','sign','retainArtifact'],apple_devices:[],apple_design_review:['project'],apple_verify_app:['app'],apple_install:['app','expectedBundleID','expectedTeamID','udid','backend','confirmInstall','project','update'],apple_launch:['platform','app','bundleID','udid']}[name];
   if(!keys||!args||typeof args!=='object'||Array.isArray(args))throw Error('Invalid operation or arguments');
   for(const key of Object.keys(args))if(!keys.includes(key))throw Error(`Unexpected ${key}`);
   if(name==='apple_doctor')return doctor();

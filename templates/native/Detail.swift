@@ -16,6 +16,11 @@ struct ItemDetail: View {
                         Text(item.title).font(.largeTitle.weight(.bold)).textSelection(.enabled)
                         Label(item.isComplete ? "Completed" : "In progress", systemImage: item.isComplete ? "checkmark.circle.fill" : "circle.dashed")
                             .font(.subheadline).foregroundStyle(.secondary)
+                        if let tags = item.tags, !tags.isEmpty {
+                            Label(tags.joined(separator: ", "), systemImage: "tag")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("item.tag-list")
+                        }
                         Divider()
                         Text(item.note.isEmpty ? "No notes yet. Edit this item to add a little context." : item.note)
                             .font(.body).lineSpacing(6).textSelection(.enabled)

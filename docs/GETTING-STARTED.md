@@ -95,3 +95,14 @@ Open the loopback URL printed in the terminal. Use `APPLE_BLUEPRINT_PORT` if the
 | Device signing fails | Check the exact team/profile and Apple limits; never uninstall a backup-bearing app as a shortcut. |
 
 Next: [iOS](IOS-WALKTHROUGH.md) · [Agent integration](INTEGRATIONS.md) · [Tools](TOOLS.md).
+
+## Preview a starter before writing it
+
+Add `--dryRun true` to the same `create` command you intend to run. Review the destination, engine and generated file list. To apply the reviewed plan, replace that flag with `--expectedPlanSHA256 DIGEST`, using the exact returned `planSHA256`. The parent directory must exist and the destination must be new.
+
+In MCP or the JavaScript API, call `apple_create_app` with `dryRun: true`, then send the same project arguments and `expectedPlanSHA256` in a second call. You can also use the original one-step creation. Each generation includes a native acceptance checklist. For the design and tooling choices behind the workflow, see [the ecosystem comparison](ECOSYSTEM.md).
+
+
+## Repeat Mac builds
+
+New Mac starters set `macBuildDriver` to `swiftpm`. RingoX builds the named executable product from the generated `Package.swift` and keeps incremental output in the project's CachePlus slot. After editing a screen, run the same build command again. The receipt reports the selected driver. For an existing Mac starter, review `Package.swift` and explicitly choose `swiftpm` in `blueprint.json` to adopt that path. Use `swiftc` for the direct compiler. Dependency and plugin changes in a Swift package need the same review you would give executable build code.

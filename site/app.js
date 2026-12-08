@@ -26,7 +26,7 @@ codex plugin add ringox@ringox
 # Then ask your agent:
 "Use ringoX to create a native macOS reading-list app.
 Inspect my tools first. Use a new project folder,
-keep source outside the cache, and show the build result."`,hint:'The plugin includes one ringoX skill with six engineering guides and 24 MCP tools. Reload the client after setup.'},mcp:{title:'Structured tools for your AI client.',description:'Connect the local stdio server to a compatible client. Your agent receives named tools, descriptions and input schemas; installations still require explicit identity and confirmation.',label:'MCP / LOCAL SERVER CONFIGURATION',code:`{
+keep source outside the cache, and show the build result."`,hint:'The plugin includes one ringoX skill with six engineering guides and 25 MCP tools. Reload the client after setup.'},mcp:{title:'Structured tools for your AI client.',description:'Connect the local stdio server to a compatible client. Your agent receives named tools, descriptions and input schemas; installations still require explicit identity and confirmation.',label:'MCP / LOCAL SERVER CONFIGURATION',code:`{
   "mcpServers": {
     "ringox": {
       "command": "/bin/sh",
