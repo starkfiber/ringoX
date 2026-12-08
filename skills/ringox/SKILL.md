@@ -39,3 +39,5 @@ Benchmarks measure only the named bounded workload and preserve raw samples. Do 
 ## Native Kit and host setup
 
 Use `ringox_guide` with `topic: "kit"` for the Fieldnotes source map, native navigation, motion/accessibility contract and token catalog. `apple_create_app` copies six original Swift files into a new project; it never overwrites one. iOS targets 17+, Mac 15+. Read `topic: "hosts"` for Linux and Windows/WSL development through upstream xtool; do not report RingoX's macOS-only execution gate as cross-host qualification. The remaining topics are `start`, `ios` and `integrations`. The bundled guides are local read-only data, not permission to install software, accept terms or send credentials.
+
+For a reviewed scaffold, call `apple_create_app` with `dryRun: true`. Present the resolved destination, platform and file list, then use the same inputs with `expectedPlanSHA256` when creation is authorized. Read the generated DESIGN-ACCEPTANCE.md before UI verification.
