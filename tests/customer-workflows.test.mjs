@@ -40,7 +40,7 @@ test('scaffold preview binds creation to exact files and preserves an existing d
   const plan = JSON.parse(preview.stdout);
   assert.equal(plan.status,'planned');
   assert.equal(fs.existsSync(args.directory),false);
-  assert.equal(plan.files.length,12);
+  assert.equal(plan.files.length,16);
   await assert.rejects(callTool('apple_create_app',{...args,platform:'macos',expectedPlanSHA256:plan.planSHA256}),/plan changed/);
   assert.equal(fs.existsSync(args.directory),false);
   const created = await callTool('apple_create_app',{...args,expectedPlanSHA256:plan.planSHA256});
