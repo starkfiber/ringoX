@@ -64,3 +64,39 @@ These are single final-run measurements with installed SDK/tooling, not cold set
 **Native store executable passed:** create, edit, persistence/reload, favorites/search, completion, blank-title refusal, deletion, Codable roundtrip and corrupt-data refusal without overwriting the original bytes. Tests use an isolated random preferences suite and clean up only that suite. Reusable Swift test source: `tests/native/StoreChecks.swift`.
 
 **Web:** interactive favorite, empty/retry and theme previews; searchable eight-page `/docs/`; guide navigation and clipboard copying checked. These web components are labelled interpretations, not native-device screenshots. Linux and Windows/WSL documentation links to xtool's upstream development route; RingoX itself still qualifies build/device execution only on macOS.
+
+## Rebuild and recovery regression
+
+The CLI recovery regression starts a disposable controller process, kills it with SIGKILL after a synthetic retained artifact and worker record exist, then races two fresh CLI resume processes. It checks for one recovered receipt, unchanged artifact hashes, retained lock evidence, and no compiler marker. A subsequent retry leaves the receipt unchanged. This models interruption before receipt commit. The retained artifact and worker record are fixture data.
+
+The Mac rebuild comparison uses a fresh disposable project, the same generated Swift files, debug settings, independent build directories, and five alternating-order edits to the same screen title. Each compiled executable must contain the new title. The measured scope is executable generation, with app packaging and signing measured separately by the native-kit qualification.
+
+To reproduce with a mounted CachePlus backend and sufficient space, first generate a fresh Mac scaffold with name `Fieldnotes` and bundle ID `com.example.fieldnotes`. Then run:
+
+```sh
+python3 vendor/cacheplus/bank.py run ringox-fieldnotes-rebuild -- python3 scripts/benchmark-rebuild.py /absolute/path/to/new/Fieldnotes
+```
+
+The benchmark edits the generated sample temporarily and restores its Swift source. Use a separate fixture you are not editing concurrently.
+
+
+### Fieldnotes rebuild results
+
+| Debug executable workload | Direct Swift compiler | SwiftPM |
+| --- | --- | --- |
+| First build with separate empty scratch areas | 4.858 s | 6.615 s |
+| Single-screen edit, median of five paired trials | 1.346 s | 0.926 s |
+| Unchanged build | 1.297 s | 0.349 s |
+
+The warm edit was 31% shorter on this Mac. Each edited binary contained the new title. RingoX now selects SwiftPM for newly generated Mac projects. Existing project configurations without a driver setting continue to select the direct compiler.
+
+The integrated CLI also built, packaged, retained and verified three SwiftPM artifacts. Its compiler steps took 6.601 s for the first build, 0.917 s after editing the title, and 0.321 s with unchanged input. Final cache allocation was 97.2 MiB. The edit appeared in both later artifacts. See [raw samples](fieldnotes-rebuild-measurements.json).
+
+
+## Fieldnotes tags and native RF² recovery
+
+The Swift store fixture verified tag normalization, tag persistence, legacy notes with no tags, combined filtering and the identity of the two notes tagged `ideas`. Swift emitted `0110` for four notes. RingoX passed those bits to pinned native RF² 0.17.0, which confirmed two matches. The automated bridge checks also exercised incorrect counts and executable pin mismatch.
+
+A Mac SwiftPM build compiled the tags starter through CachePlus in 7.055 seconds of compiler time, with 95.75 MiB allocated in the slot. The test killed the controller after the worker retained the signed app and before the build receipt was written. Two concurrent CLI resumes recovered one receipt, kept the same executable hash and created zero new build runs. A third resume found no pending lock. Strict signature verification passed on the retained app. This was a process crash on a disposable sample.
+
+Executable SHA-256: `71f3e75252635966b615a3567076cf2a887e6b6c074b3f9266838eb20b1f0ba0`.

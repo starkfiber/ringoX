@@ -5,7 +5,8 @@ The included **Fieldnotes** sample is a small local-first library. It is an orig
 ## What the sample does
 
 - Browse three editable example notes in a native list.
-- Search titles, notes and categories; filter favorites.
+- Search titles, notes, categories and tags. Combine favorites and tag filters.
+- Edit tags as a comma-separated list. Previously saved notes load with no tags.
 - Create, edit, favorite, complete and delete an item with explicit confirmation.
 - Save changes locally in this app's preferences, then reload them next launch.
 - Choose System, Light or Dark appearance in native settings.

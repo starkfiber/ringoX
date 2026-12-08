@@ -1,0 +1,117 @@
+{
+  "host": "macOS arm64",
+  "samples": [
+    {
+      "engine": "swiftc",
+      "stage": "fresh",
+      "seconds": 4.8582,
+      "artifactSHA256": "fe286ad8a3a191525073069ac80f2ae7003784e0efda72f3bb550987ebd0b382"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "fresh",
+      "seconds": 6.6153,
+      "artifactSHA256": "5367a92c22c06da8ae7876166dc4bf75673e699e9a1fd2de2e0afd32b35b5e6d"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "edit",
+      "seconds": 1.5272,
+      "artifactSHA256": "b53f1f82f449be17663f8001cec2405a410c08d63c942d953327fb06b4e600b9"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "edit",
+      "seconds": 0.9263,
+      "artifactSHA256": "a1b0a2d101b9810b15c0590880cad4e14e3fd4c6c43f14e3f2f78b0a6c74dda7"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "edit",
+      "seconds": 0.9315,
+      "artifactSHA256": "1b5a45f63b8723408f162ff5fe65673208fd3711c79f2f883f7d8cd3b918a70b"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "edit",
+      "seconds": 1.3451,
+      "artifactSHA256": "7fba5a3f11b0cde9ec25c7476a9368090db7b570d6a31216e5fb1186eb555128"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "edit",
+      "seconds": 1.3464,
+      "artifactSHA256": "96db547b0358d24c0d6abfb1151a2e9c3b00acb1622fc254631c951fe53e4cf0"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "edit",
+      "seconds": 0.9278,
+      "artifactSHA256": "e89f66d8097fd698efa0c9863645b0957606daff62edeebcd7aaa4b31f6f5b10"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "edit",
+      "seconds": 0.923,
+      "artifactSHA256": "1c293895896618ab56900e639792f1acb6fcead8f8c6fa7fe9d84180bbe9e1b0"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "edit",
+      "seconds": 1.3494,
+      "artifactSHA256": "6740e3359821e860e732993c7237984074de5cacb7d752be38f2c2fa2a87ef09"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "edit",
+      "seconds": 1.345,
+      "artifactSHA256": "7c2741e06b5a665561d8cbedaf97976f0e949a321ae9281ee5073e1660da1611"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "edit",
+      "seconds": 0.8781,
+      "artifactSHA256": "940f7058e0b1e16fb1dc30206c654b03e4edd8acf1cd6143c1d10389bbdf0e24"
+    },
+    {
+      "engine": "swiftc",
+      "stage": "unchanged",
+      "seconds": 1.2965,
+      "artifactSHA256": "48095b42bd6db3216d7751f9d1715d501cfad5e35a793b96a5ba39d50422503a"
+    },
+    {
+      "engine": "swiftpm",
+      "stage": "unchanged",
+      "seconds": 0.3492,
+      "artifactSHA256": "940f7058e0b1e16fb1dc30206c654b03e4edd8acf1cd6143c1d10389bbdf0e24"
+    }
+  ],
+  "editMedianSeconds": {
+    "swiftc": 1.3464,
+    "swiftpm": 0.9263
+  },
+  "scope": "Debug executable builds, excludes app packaging/signing/launch. Matching title marker verifies edit propagation, not binary equivalence.",
+  "integrated": {
+    "first": {
+      "driver": "swiftpm",
+      "compilerMilliseconds": 6601,
+      "cacheAllocatedKiB": 97552,
+      "sourceStable": true,
+      "strictSignatureVerified": true
+    },
+    "edit": {
+      "driver": "swiftpm",
+      "compilerMilliseconds": 917,
+      "cacheAllocatedKiB": 98716,
+      "sourceStable": true,
+      "strictSignatureVerified": true
+    },
+    "unchanged": {
+      "driver": "swiftpm",
+      "compilerMilliseconds": 321,
+      "cacheAllocatedKiB": 99492,
+      "sourceStable": true,
+      "strictSignatureVerified": true
+    }
+  }
+}

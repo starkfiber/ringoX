@@ -1,6 +1,34 @@
 {
   "tools": [
     {
+      "name": "ringox_rf2_tag_check",
+      "description": "Verify a bounded native tag-query result with a configured RF² executable. Supply a 0/1 mask from the filter; note contents and paths are not inputs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "string",
+            "pattern": "^[01]{1,512}$",
+            "maxLength": 512
+          },
+          "expectedCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 512
+          }
+        },
+        "required": [
+          "matches",
+          "expectedCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
       "name": "ringox_guide",
       "description": "Read a bundled native UI kit, host setup or integration guide. Local read-only content; no network, build or device mutation.",
       "inputSchema": {
@@ -424,7 +452,7 @@
     },
     {
       "name": "apple_create_app",
-      "description": "Create a new original SwiftUI starter with semantic styling and ready/loading/empty/error states. Never overwrites a directory. Not compiled or visually verified by this operation.",
+      "description": "Preview or create the Fieldnotes SwiftUI starter in a new directory. Use dryRun to inspect the exact files and expectedPlanSHA256 to bind creation to that plan. Compilation is a separate tool.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -443,6 +471,13 @@
               "macos",
               "ios"
             ]
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "expectedPlanSHA256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
           }
         },
         "required": [

@@ -7,7 +7,7 @@
 | iOS SwiftPM starter | pinned external xtool | Library-product build with explicit SDK/tool pin |
 | Legacy physical iPhone | public libimobiledevice APIs | USB Developer-mode install, HouseArrest inventory, exact identity/profile preflight |
 | Modern device route | selected devicectl backend | Uses installed Xcode; availability must be tested on the selected OS/device |
-| Agent integration | CLI / stdio MCP / JavaScript | 24 shared tools, prompts/resources, strict argument validation and local evidence |
+| Agent integration | CLI / stdio MCP / JavaScript | 25 shared tools, prompts/resources, strict argument validation and local evidence |
 | Storage | external or bundled MIT CachePlus bank | Explicit mounted disposable volume; no source/keys/chat relocation |
 
 Guidance covers macOS, iOS, iPadOS, watchOS, tvOS and visionOS. Native qualification is local macOS/iPhone; no independent six-platform/device certification is implied. Windows bank execution is unsupported; Linux/Windows Apple-build paths require upstream toolchain qualification. No App Store/notarization, account-free device signing, certificate revocation, automatic app uninstall or arbitrary command tool is offered.
