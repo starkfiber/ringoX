@@ -148,13 +148,13 @@
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 11560,
-      "sha256": "66e0d72d8c6d6f01f15d8609b81fdb848f3f7fb711dc17aaf4731f9046d3feb9"
+      "bytes": 12325,
+      "sha256": "a245e9062535754c75993979bfe2c82dcf2d282e0f134008adc30b52c3345357"
     },
     {
       "path": "docs/RF2-TAGS.md",
-      "bytes": 3922,
-      "sha256": "3203996f55ab2de7f92cb027340497ec1cf63b28f5595a14ed0e05b63773c39e"
+      "bytes": 5034,
+      "sha256": "50a13b5f84cace69886252da6d6b121d343b27d14791697c658b519da8b82b4c"
     },
     {
       "path": "docs/TEAM-WORKFLOWS.md",
@@ -338,8 +338,8 @@
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 47913,
-      "sha256": "c5e6f8db85d1d5fe6394bee5c333a9275d2cd988956bae4af53e9e5424927708"
+      "bytes": 48685,
+      "sha256": "32c59ab9dc8f239739b0c45a7874d6314e33fe43a91e259dacd8c32ebc2bae45"
     },
     {
       "path": "site/docs/docs.css",
@@ -448,8 +448,8 @@
     },
     {
       "path": "templates/native/Models.swift",
-      "bytes": 3597,
-      "sha256": "e84e18ac9ece1c1c1b18f8cbb4d6a63739850298fabdade9f91b3b6320c62c12"
+      "bytes": 4473,
+      "sha256": "756a0e9da92b001c5a485b3bf98de087e46727aa370a4b9564d1483ec8bbb84e"
     },
     {
       "path": "templates/native/Store.swift",
@@ -513,8 +513,8 @@
     },
     {
       "path": "tests/native/TagBenchmark.swift",
-      "bytes": 2159,
-      "sha256": "7eafa8d143e56508f5a6ecb9ef5ae9a7e5dfa7c615a46cfa7c0a7dab73a5b08e"
+      "bytes": 2360,
+      "sha256": "6a124bfa83249c5306fe2e02efe2fc9351c3fad4d30bad4a7fc92ad9d0a00e75"
     },
     {
       "path": "tests/recovery.test.mjs",

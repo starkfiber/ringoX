@@ -21,25 +21,50 @@ struct WorkspaceItem: Identifiable, Codable, Equatable {
 
 struct RF2TagIndex {
     private let ids: [String: UInt32]
-    private let tagsByItem: [UUID: [UInt32]]
+    private let items: [WorkspaceItem]
+    private let groups: [[UInt32]]
+    private let groupByPosition: [Int]
 
     init(items: [WorkspaceItem]) {
         var ids: [String: UInt32] = [:]
-        var encoded: [UUID: [UInt32]] = [:]
+        var groupIDs: [[UInt32]: Int] = [:]
+        var groups: [[UInt32]] = []
+        var positions: [Int] = []
+        positions.reserveCapacity(items.count)
         for item in items {
-            encoded[item.id] = (item.tags ?? []).map { tag in
+            let encoded = (item.tags ?? []).map { tag in
                 if let id = ids[tag] { return id }
                 let id = UInt32(ids.count + 1)
                 ids[tag] = id
                 return id
+            }.sorted()
+            if let group = groupIDs[encoded] {
+                positions.append(group)
+            } else {
+                let group = groups.count
+                groupIDs[encoded] = group
+                groups.append(encoded)
+                positions.append(group)
             }
         }
+        self.items = items
         self.ids = ids
-        tagsByItem = encoded
+        self.groups = groups
+        groupByPosition = positions
     }
 
-    func contains(_ tag: String, in item: WorkspaceItem) -> Bool {
-        guard let id = ids[tag], let tags = tagsByItem[item.id], !tags.isEmpty else { return false }
+    func matching(_ tag: String) -> [WorkspaceItem] {
+        guard let id = ids[tag] else { return [] }
+        let matches = groups.map { Self.contains(id, in: $0) }
+        var result: [WorkspaceItem] = []
+        for position in items.indices where matches[groupByPosition[position]] {
+            result.append(items[position])
+        }
+        return result
+    }
+
+    private static func contains(_ id: UInt32, in tags: [UInt32]) -> Bool {
+        guard !tags.isEmpty else { return false }
         guard tags.count <= 12 else { return tags.contains(id) }
         // The first word is the additive inverse. RF² computes wrapping equality
         // for each tag and counts mismatches over the remaining input words.
@@ -68,11 +93,11 @@ enum WorkspaceCodec {
         }.prefix(12).map { $0 }
     }
     static func filtered(_ items: [WorkspaceItem], query: String, favorites: Bool, tag: String? = nil, tagIndex: RF2TagIndex? = nil) -> [WorkspaceItem] {
-        let index = tag.map { _ in tagIndex ?? RF2TagIndex(items: items) }
-        return items.filter { item in
+        let candidates = tag.map { (tagIndex ?? RF2TagIndex(items: items)).matching($0) } ?? items
+        if !favorites && query.isEmpty { return candidates }
+        return candidates.filter { item in
             let tags = item.tags ?? []
             return (!favorites || item.isFavorite)
-                && (tag.map { index?.contains($0, in: item) ?? false } ?? true)
                 && (query.isEmpty || ([item.title, item.note, item.category] + tags).joined(separator: " ").localizedCaseInsensitiveContains(query))
         }
     }
