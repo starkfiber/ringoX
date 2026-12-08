@@ -1,6 +1,6 @@
 {
   "name": "ringox",
-  "version": "3.0.0-beta.2",
+  "version": "3.0.0-beta.3",
   "description": "Build native Apple apps with your coding agent. SwiftUI starters, guarded builds, CLI, MCP and local verification.",
   "skills": "./skills",
   "mcpServers": "./.codex-plugin/mcp.json",
