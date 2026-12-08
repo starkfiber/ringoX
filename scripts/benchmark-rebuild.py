@@ -54,10 +54,18 @@ commands = {
 }
 outputs = {'swiftc': driver / 'Fieldnotes', 'swiftpm': scratch / 'debug/Fieldnotes'}
 
+kernel = project / 'Sources/FieldnotesRF2/tag-membership.c'
+
 def build(engine, stage, marker=None):
     start = time.perf_counter()
+    command = commands[engine]
+    if engine == 'swiftc' and kernel.is_file():
+        object_file = driver/'tag-membership.o'
+        subprocess.run(['/usr/bin/xcrun', 'clang', '-target', f'{arch}-apple-macos15.0',
+                        '-O2', '-c', str(kernel), '-o', str(object_file)], check=True, timeout=30)
+        command = [*command, '-I', str(kernel.parent/'include'), str(object_file)]
     with tempfile.TemporaryFile(dir=slot / 'tmp') as log:
-        process = subprocess.Popen(commands[engine], cwd=project, env=env,
+        process = subprocess.Popen(command, cwd=project, env=env,
                                    stdout=log, stderr=subprocess.STDOUT)
         while True:
             try:
