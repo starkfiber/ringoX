@@ -10,7 +10,7 @@ import {callTool,listTools} from '../scripts/client.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const cli=(...args)=>spawnSync(process.execPath,[root+'scripts/blueprint.mjs',...args],{encoding:'utf8'});
 test('local API exposes the real tool schemas, routes guidance and rejects invalid inputs',async()=>{
- const tools=await listTools();assert.equal(tools.length,24);tools[0].name='client-local-edit';assert.notEqual((await listTools())[0].name,'client-local-edit');
+ const tools=await listTools();assert.equal(tools.length,25);tools[0].name='client-local-edit';assert.notEqual((await listTools())[0].name,'client-local-edit');
  const route=await callTool('apple_route',{task:'SwiftUI design accessibility'});assert.ok(route.references.includes('design.md'));
  await assert.rejects(()=>callTool('ringox_benchmark',{operation:'route',samples:1000}));
  await assert.rejects(()=>callTool('apple_route',{task:'SwiftUI',unknown:'refuse me'}));
@@ -29,4 +29,29 @@ test('published guides and landing assets resolve; no registry entries advertise
  const registry=JSON.parse(fs.readFileSync(root+'skills/ringox/registry.json'));for(const m of registry.modules){const file=path.join(root,'skills/ringox/references',m.reference);assert.ok(fs.statSync(file).size>500,m.reference)}for(const m of registry.specialists??[])assert.ok(fs.existsSync(path.join(root,'skills/ringox',m.path)));
  const html=fs.readFileSync(root+'site/index.html','utf8');for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){const value=match[1];if(!/^(?:https?:|data:)/.test(value))assert.ok(fs.existsSync(path.join(root,'site',value.split('?')[0])),value)}
  const reference=spawnSync(process.execPath,[root+'scripts/reference.mjs','--check'],{encoding:'utf8'});assert.equal(reference.status,0,reference.stderr);
+});
+
+test('scaffold preview binds creation to exact files and preserves an existing destination', async () => {
+ const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'ringox-plan-'));
+ const args = {directory:path.join(parent,'Demo'), name:'Demo', bundleID:'com.example.demo', platform:'ios'};
+ try {
+  const preview = cli('create', JSON.stringify({...args,dryRun:true}));
+  assert.equal(preview.status,0,preview.stderr);
+  const plan = JSON.parse(preview.stdout);
+  assert.equal(plan.status,'planned');
+  assert.equal(fs.existsSync(args.directory),false);
+  assert.equal(plan.files.length,12);
+  await assert.rejects(callTool('apple_create_app',{...args,platform:'macos',expectedPlanSHA256:plan.planSHA256}),/plan changed/);
+  assert.equal(fs.existsSync(args.directory),false);
+  const created = await callTool('apple_create_app',{...args,expectedPlanSHA256:plan.planSHA256});
+  assert.equal(created.planSHA256,plan.planSHA256);
+  for (const entry of plan.files) {
+   const bytes = fs.readFileSync(path.join(args.directory,entry.path));
+   assert.equal(bytes.length,entry.bytes);
+   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256);
+  }
+  fs.appendFileSync(path.join(args.directory,'Sources/Demo/App.swift'),'\n// My edit\n');
+  await assert.rejects(callTool('apple_create_app',{...args,expectedPlanSHA256:plan.planSHA256}),/already exists/);
+  assert.match(fs.readFileSync(path.join(args.directory,'Sources/Demo/App.swift'),'utf8'),/My edit/);
+ } finally { fs.rmSync(parent,{recursive:true,force:true}); }
 });
