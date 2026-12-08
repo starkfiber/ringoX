@@ -1,0 +1,3 @@
+# RingoX engineering
+
+Keep app containers, identifiers, credentials, profiles, keys and raw device evidence local. Review product-only files before publishing. Never upload a user project as a benchmark fixture. Native builds use the explicit mounted disposable cache with source and keys outside it. Do not lower the physical free-space floor without an owner-only, scoped, expiring user policy. Device changes require exact bundle/team and protected-app checks. Never uninstall a backup-bearing app. Distinguish static inspection, executed tests and user acceptance. Broader platform support needs actual evidence.
