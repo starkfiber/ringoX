@@ -1,0 +1,46 @@
+{
+  "version": "3.0.0-beta.1",
+  "release": "local beta",
+  "gates": [
+    {
+      "name": "Container snapshots",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Renewal planning",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Protected-app checks",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Restore planning",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Entitlement review",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Device leases",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Receipt journals",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Toolchain diagnostics",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Bounded benchmarks",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    },
+    {
+      "name": "Release exports",
+      "state": "local qualification passed; see docs/QUALIFICATION.md for scope"
+    }
+  ]
+}
