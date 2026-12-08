@@ -2,7 +2,10 @@ import SwiftUI
 
 @MainActor
 final class WorkspaceStore: ObservableObject {
-    @Published private(set) var items: [WorkspaceItem] = []
+    @Published private(set) var items: [WorkspaceItem] = [] {
+        didSet { tagIndex = RF2TagIndex(items: items) }
+    }
+    private(set) var tagIndex = RF2TagIndex(items: [])
     @Published var storageError: String?
     private let defaults: UserDefaults
     private let key = "ringox.workspace.v1"
@@ -14,6 +17,7 @@ final class WorkspaceStore: ObservableObject {
             do { items = try WorkspaceCodec.decode(data) }
             catch { storageError = "Saved items could not be read. The original data has been kept." }
         } else { items = WorkspaceItem.examples }
+        tagIndex = RF2TagIndex(items: items)
     }
     @discardableResult
     func save(_ item: WorkspaceItem) -> Bool {

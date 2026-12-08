@@ -25,9 +25,11 @@ struct ItemDetail: View {
                         Text(item.note.isEmpty ? "No notes yet. Edit this item to add a little context." : item.note)
                             .font(.body).lineSpacing(6).textSelection(.enabled)
                         HStack {
-                            Button(item.isFavorite ? "Remove favorite" : "Add favorite", systemImage: item.isFavorite ? "star.fill" : "star") {
+                            Button {
                                 var changed = item; changed.isFavorite.toggle()
                                 withAnimation(Kit.motion(reduced: reduceMotion)) { store.save(changed) }
+                            } label: {
+                                Label(item.isFavorite ? "Remove favorite" : "Add favorite", systemImage: item.isFavorite ? "star.fill" : "star")
                             }.accessibilityIdentifier("item.favorite")
                             Spacer()
                             Button(item.isComplete ? "Reopen" : "Complete") {
@@ -39,8 +41,8 @@ struct ItemDetail: View {
                 }
                 .navigationTitle("Item")
                 .toolbar {
-                    Button("Edit", systemImage: "pencil") { editing = true }.accessibilityIdentifier("item.edit")
-                    Button("Delete", systemImage: "trash", role: .destructive) { deleting = true }
+                    Button { editing = true } label: { Label("Edit", systemImage: "pencil") }.accessibilityIdentifier("item.edit")
+                    Button(role: .destructive) { deleting = true } label: { Label("Delete", systemImage: "trash") }
                 }
                 .sheet(isPresented: $editing) { ItemEditor(item: item).environmentObject(store) }
                 .confirmationDialog("Delete this item?", isPresented: $deleting, titleVisibility: .visible) {
