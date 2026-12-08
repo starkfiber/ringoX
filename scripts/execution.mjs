@@ -12,7 +12,7 @@ import {verifyApp,installApp,launchApp} from './device.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const WORKER = fileURLToPath(new URL('cache-build.mjs', import.meta.url));
 const FLOOR = 40 * 1024 ** 3;
-export const VERSION = '3.0.0-beta.1';
+export const VERSION = '3.0.0-beta.2';
 export const POLICY = Object.freeze({minimumFreeGiB:40, shell:false, uninstall:false, remoteStorage:false,
   secretsInReceipts:false, automaticAccountLogin:false, installedAppIdentityChanges:false});
 
