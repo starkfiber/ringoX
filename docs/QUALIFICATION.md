@@ -106,3 +106,10 @@ Executable SHA-256: `71f3e75252635966b615a3567076cf2a887e6b6c074b3f9266838eb20b1
 The SwiftPM scaffold embeds a C11 kernel emitted by the RF² Core reference backend. Both the Mac and unsigned iOS builds succeeded through CachePlus. The Mac binary exports the linked `rf2_eval` function. The Mac app saved and deduplicated `sprint, ideas, sprint`, showed only the matching note under the Sprint tag, and displayed the saved tags after relaunch. The Swift benchmark compared complete result lists, and all 130 Core fixtures matched the native RF² runtime and the reference evaluator.
 
 The iOS executable declares iOS 16.0 as its minimum. USB reported an iPhone on iOS 16.7.16, but no current provisioning profile covered the test app. No install or on-device UI pass is claimed. [Benchmark and reproduction](RF2-TAGS.md).
+
+
+## Grouped RF² tag queries
+
+The kernel now checks each distinct tag set once per query. The result list uses the original note order. The native store tests and the optimized benchmark passed against a direct Swift scan, including canonically equivalent Unicode and absent tags. Both Mac and unsigned iOS 16 app builds passed through CachePlus. The 10,000-note query medians were 0.070 ms with shared tags and 0.155 ms with unique tags, compared with Swift's 0.426 ms and 0.440 ms. Index setup and benchmark methodology are recorded in the [RF² tag guide](RF2-TAGS.md).
+
+Physical installation and UI acceptance are pending. No iPhone was visible over USB during this run. Xcode listed a single Personal Team, and no local profile covered the Fieldnotes bundle.

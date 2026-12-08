@@ -18,7 +18,7 @@ Run the native fixture with `scripts/native-store-tests.py` through CachePlus fo
 
 ## Embedded filtering
 
-The scaffold includes the RF² Core source and its generated C11 kernel as a local SwiftPM target. Swift assigns numeric IDs to tag strings using the same equality as the native app. The kernel compares each encoded ID with the query ID using wrapping addition and `NONZERO`. Its result determines membership for normal notes with up to twelve tags. The app uses the Swift result if the kernel refuses an input. The index is refreshed when notes change. Untagged queries use the existing Swift search and favorites logic.
+The scaffold includes the RF² Core source and its generated C11 kernel as a local SwiftPM target. Swift assigns numeric IDs to tag strings using the same equality as the native app. The kernel compares each encoded ID with the query ID using wrapping addition and `NONZERO`. Its result determines membership for normal notes with up to twelve tags. The app uses the Swift result if the kernel refuses an input. The index is refreshed when notes change. It groups equivalent tag lists, so each distinct list invokes the kernel once per query. Results follow the original note order. Untagged queries use the existing Swift search and favorites logic.
 
 The C11 emitter is RiverFlow's reference backend. Its generated source is linked by Clang into the app and has no RF² subprocess, remote dependency, or JIT. The optional MCP verification tool continues to use a pinned standalone native RF² executable.
 
@@ -30,7 +30,7 @@ node /path/to/RiverFlow/bin/rf2.mjs emit-c templates/rf2/tag-membership.flow tem
 
 For an isolated Mac benchmark, run `scripts/native-store-tests.py --benchmark-tags` through CachePlus. The fixture compares identical match lists and reports a warmed per-query median for Swift string membership and the indexed RF² app path. Index creation is measured separately.
 
-## Measured on macOS
+## Original per-note benchmark on macOS
 
 The optimized test exercised four queries, including an absent tag and canonically equivalent Unicode. The result lists were identical. Each median uses nine trials with alternating engine order and 80 queries per trial. RF² timings use the app's cached index. Swift scans the stored strings directly.
 
@@ -41,3 +41,16 @@ The optimized test exercised four queries, including an absent tag and canonical
 | 10,000 | 0.4243 ms | 1.0526 ms | 1.789 ms |
 
 Swift was faster for this workload. The RF² integration remains active as the requested native path. The filter, normalization and persistence passed in the running Mac app. The iPhone build links the same kernel and declares iOS 16.0 as its minimum. Physical iPhone interaction remains unverified because no compatible development provisioning profile was available for the test bundle.
+
+
+## Grouped benchmark on macOS
+
+Grouping removes duplicate kernel calls without storing query results. The baseline is the direct Swift string scan. At each size, the shared fixture has two tag sets. The unique fixture adds a distinct tag to each note. Both use the same four queries, nine trials and 80 queries per trial as the original benchmark. The result IDs matched in order. Values are medians per query in milliseconds.
+
+| Notes | Shared Swift | Shared RF² | Unique Swift | Unique RF² |
+| --- | --- | --- | --- | --- |
+| 100 | 0.00466 | 0.00103 | 0.00478 | 0.00178 |
+| 1,000 | 0.04207 | 0.00719 | 0.04336 | 0.01523 |
+| 10,000 | 0.42592 | 0.07037 | 0.44014 | 0.15487 |
+
+At 10,000 notes, index setup took 1.780 ms for shared tags and 3.276 ms for unique tags. Repeated queries reuse the index. These timings compare the complete indexed RF² path with a direct scan on this Mac. A Swift implementation using the same index would be a separate comparison.
