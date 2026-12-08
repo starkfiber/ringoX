@@ -1,0 +1,634 @@
+{
+  "tools": [
+    {
+      "name": "ringox_container_snapshot",
+      "description": "Read-only USB inventory; bounded small-file hashes. Full data stays in a new local report, summary only returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "udid": {
+            "type": "string"
+          },
+          "bundleID": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "udid",
+          "bundleID",
+          "out"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "ringox_renewal_plan",
+      "description": "Inspect an already signed app and exact requested identity; plan renewal without changing profiles or devices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "expectedBundleID": {
+            "type": "string"
+          },
+          "expectedTeamID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "app",
+          "expectedBundleID",
+          "expectedTeamID"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_protected_check",
+      "description": "Compare saved app metadata and explicitly protected identities. Does not intercept other apps or users.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "protectedIDs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedUpdates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "apps",
+              "container"
+            ]
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_restore_plan",
+      "description": "Verify every declared local backup file and plan the exact data scope. Never uploads keys or overwrites files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "backupDirectory": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "string"
+          },
+          "destinationBundleID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "backupDirectory",
+          "manifest",
+          "destinationBundleID"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_entitlements_diff",
+      "description": "Compare selected local entitlement objects; report changed keys and access-expansion leads without values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_device_lease",
+      "description": "Reserve, inspect or explicitly release a local per-device operation lease; never evicts uncertain ownership.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "udid": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "acquire",
+              "status",
+              "release"
+            ]
+          },
+          "token": {
+            "type": "string"
+          },
+          "confirmReconciled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "udid",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "ringox_receipt_audit",
+      "description": "Verify a local operation hash chain. Optional expected head detects truncation; not a signed attestation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "journal": {
+            "type": "string"
+          },
+          "expectedHead": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "journal"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_toolchain",
+      "description": "Observe installed Xcode/Swift/SDKs/cache/device-library readiness; no downloads or authentication.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_benchmark",
+      "description": "Measure bounded read-only synthetic/project inspection, hash or routing workloads; no capacity claims.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "inspect",
+              "hash",
+              "route"
+            ]
+          },
+          "project": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "samples": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "ringox_release_export",
+      "description": "Export only an explicit product allowlist into a new local folder after privacy/path checks. Never publishes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "manifest",
+          "out"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "apple_recover_build",
+      "description": "Inspect or explicitly recover a completed retained build after controller interruption; refuses live owners, changed sources/artifacts and unknown output. Never rebuilds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "confirmRecover": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "apple_route",
+      "description": "Select Apple engineering references with matching reasons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_inspect_project",
+      "description": "Read configuration and heuristic findings for a user-selected local project. Does not compile or modify it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_sha256",
+      "description": "Stream SHA-256 for a selected local file; optional expected digest. Does not check Apple signing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_doctor",
+      "description": "Check actual local tool availability, physical space and CachePlus admission. Does not install or authenticate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_create_app",
+      "description": "Create a new original SwiftUI starter with semantic styling and ready/loading/empty/error states. Never overwrites a directory. Not compiled or visually verified by this operation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bundleID": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "macos",
+              "ios"
+            ]
+          }
+        },
+        "required": [
+          "directory",
+          "name",
+          "bundleID",
+          "platform"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "apple_build_plan",
+      "description": "Plan a managed macOS, Xcode or xtool iOS build without executing it; identify missing tools and low-space gates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "configuration": {
+            "type": "string",
+            "enum": [
+              "debug",
+              "release"
+            ]
+          },
+          "sign": {
+            "type": "boolean"
+          },
+          "retainArtifact": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_build",
+      "description": "Execute a reviewed managed project build through CachePlus and retain a local receipt. Can run project build scripts/dependencies; requires trusted source and current user build authorization. Does not install an app. Signing is opt-in and xtool may rewrite identity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "configuration": {
+            "type": "string",
+            "enum": [
+              "debug",
+              "release"
+            ]
+          },
+          "sign": {
+            "type": "boolean"
+          },
+          "retainArtifact": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "apple_devices",
+      "description": "Bounded xtool device discovery, with no waiting, authentication or installation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_design_review",
+      "description": "Review bounded Swift source for native-interface leads and list visual acceptance checks. Never claims UI quality or accessibility from pattern matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_verify_app",
+      "description": "Verify an existing .app signature, identity and profile expiry locally. No re-signing, installation or profile renewal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "app"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "apple_install",
+      "description": "Install an already signed iOS .app only after expected bundle/team and unexpired profile checks. Select a device backend explicitly. Never uninstalls or re-signs; data preservation still requires actual testing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "expectedBundleID": {
+            "type": "string"
+          },
+          "expectedTeamID": {
+            "type": "string"
+          },
+          "udid": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string",
+            "enum": [
+              "devicectl",
+              "libimobiledevice"
+            ]
+          },
+          "confirmInstall": {
+            "type": "boolean"
+          },
+          "project": {
+            "type": "string"
+          },
+          "update": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "app",
+          "expectedBundleID",
+          "expectedTeamID",
+          "udid",
+          "backend",
+          "confirmInstall"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "apple_launch",
+      "description": "Request launch of a verified local Mac .app, or an explicitly identified iOS app through xtool. Does not claim the UI rendered or worked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "macos",
+              "ios"
+            ]
+          },
+          "app": {
+            "type": "string"
+          },
+          "bundleID": {
+            "type": "string"
+          },
+          "udid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}

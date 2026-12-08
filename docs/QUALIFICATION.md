@@ -34,3 +34,14 @@ Two initial interface fixtures were corrected: a successful MCP response explici
 - No controlled like-for-like benchmark against xtool, fastlane or Tuist.
 
 Run `node --test tests/*.test.mjs` on Node 22+. Native build/device checks require an explicitly selected local project and supported prerequisites; tests never enroll an account or uninstall an app automatically.
+
+## Customer workflow update — 3.0.0-beta.2 (2026-12-08)
+
+- **24 automated tests passed**, including four customer-workflow tests: shared JavaScript/MCP schemas, CLI route/hash/sample validation, safe first-project creation and overwrite refusal, and bundled-guide/schema documentation integrity.
+- CLI, stdio MCP and the local JavaScript client share the validated dispatcher. CLI now exposes route, inspect, hash and the complete tool schema list.
+- Generated `docs/tools.json` and `docs/TOOLS.md` match the current 23-tool registry (`node scripts/reference.mjs --check`).
+- Local landing page checked at desktop and 375 px width: no horizontal page overflow, walkthrough switching, arrow-key tab selection, MCP configuration copying and FAQ expansion passed.
+- The native screenshot is the existing compiled SwiftUI starter. The build timing below is retained historical evidence, **not a new native build or an end-to-end productivity benchmark**.
+- No new device operation, native compilation, account enrollment or signing change was performed for this documentation/interface update.
+
+Fresh-machine setup, independent client acceptance and wider platform/device qualification remain open as listed above.
