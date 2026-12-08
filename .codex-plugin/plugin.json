@@ -1,0 +1,16 @@
+{
+  "name": "ringox",
+  "version": "3.0.0-beta.1",
+  "description": "Native Apple engineering with private device guards, verified recovery and local evidence.",
+  "skills": "./skills",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "ringoX",
+    "shortDescription": "Build beautifully. Keep control.",
+    "category": "Developer Tools"
+  },
+  "repository": "https://github.com/starkfiber/ringoX",
+  "author": {
+    "name": "RingoX contributors"
+  }
+}
