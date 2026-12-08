@@ -9,8 +9,8 @@ ringoX makes native development inspectable: prepare a project, build in a guard
 ```sh
 git clone https://github.com/starkfiber/ringoX.git
 cd ringoX
-./bin/ringox doctor
-./bin/ringox --help
+sh bin/ringox doctor
+sh bin/ringox --help
 ```
 
 Requires **Node 22+**, Python 3 and the toolchain for your target. A build requires an explicitly configured mounted cache volume. iPhone work requires an authorized signing team/profile and supported USB tooling. Free provisioning limits still apply. No account or signing bypass is provided.
@@ -26,13 +26,17 @@ Follow [setup and usage](docs/USAGE.md), then consult [capabilities](docs/CAPABI
 5. Launch and test the actual app. A build or installation receipt alone is not a working-user-flow claim.
 
 ```sh
-./bin/ringox create --directory /absolute/new-project --name Demo --bundleID com.example.demo --platform macos
-./bin/ringox plan --project /absolute/new-project
-./bin/ringox build --project /absolute/new-project --retainArtifact true
-./bin/ringox workbench
+sh bin/ringox create --directory /absolute/new-project --name Demo --bundleID com.example.demo --platform macos
+sh bin/ringox plan --project /absolute/new-project
+sh bin/ringox build --project /absolute/new-project --retainArtifact true
+sh bin/ringox workbench
 ```
 
 The read-only local workbench shows actual physical free space and the latest selected project’s recorded cache allocation. Set `APPLE_BLUEPRINT_PROJECT` to that project before starting; `APPLE_BLUEPRINT_PORT` selects a loopback port. These compatibility variable names remain supported.
+
+![Local workbench showing recorded cache allocation](assets/ringox-workbench.jpg)
+
+The screenshot shows a real local test run. Figures are observations, not reserved disk capacity.
 
 ## Ten V3 additions
 

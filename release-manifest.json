@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4588,
-      "sha256": "65a0a092f82b40db4a7286f51f0fd3ce106865ba27943c0988217ad7dc9d70e4"
+      "bytes": 4776,
+      "sha256": "f051456b9f20fec78540a39e0bfb2dc98e78d2159c323da5ecf9cdcb3e4f27e1"
     },
     {
       "path": "SECURITY.md",
@@ -50,6 +50,16 @@
       "path": "assets/hero.svg",
       "bytes": 878,
       "sha256": "12c3c546e2cb4c554b2e1dd0e2ff10a2daa80ffb1bf4d3fcf4f478c83f5e9966"
+    },
+    {
+      "path": "assets/ringox-landing.jpg",
+      "bytes": 48984,
+      "sha256": "11904db2cec0d85a2dfbafdc927d6c7cc595d729f6640647d3bffef00fbc0b97"
+    },
+    {
+      "path": "assets/ringox-workbench.jpg",
+      "bytes": 34697,
+      "sha256": "40104f027dbec0c35824e03e9772fc9f9fd898d9cf10d74f5ea54bb50aedd715"
     },
     {
       "path": "bin/ringox",
@@ -73,13 +83,13 @@
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 3595,
-      "sha256": "0825060852680afaf790e08375459bd6506e192d8979776686498c230cb7b1a9"
+      "bytes": 3648,
+      "sha256": "337e7ae592dabb1ab971aab46354904154fca46eaa7cf2d235a812502a9e1578"
     },
     {
       "path": "docs/USAGE.md",
-      "bytes": 3538,
-      "sha256": "ae2a8b8f93d7a9aaf4cabc9d3df70674d0b69b8d8b6993f393483fe09a3b8465"
+      "bytes": 3554,
+      "sha256": "69373da967de67017a29ccf970095d7aa385ec7ca3fcc84b52c5996fb2c944a8"
     },
     {
       "path": "docs/benchmark-routing.json",
@@ -183,8 +193,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 3772,
-      "sha256": "0e187e6749c062ed5d335c7b04729c3279efe6e3b4ae052a74f5532a8528114b"
+      "bytes": 3774,
+      "sha256": "61e22825975461f91406516aaf44c2bb6a0a258c9e8408b0f0eae55d6ca3b965"
     },
     {
       "path": "site/style.css",
