@@ -1,7 +1,7 @@
 {
   "name": "@starkfiber/ringox",
-  "version": "3.0.0-beta.1",
-  "description": "Native Apple workflows for people and agents. Local checks, guarded cache and verifiable device operations.",
+  "version": "3.0.0-beta.2",
+  "description": "Build native Apple apps with your coding agent. SwiftUI starters, guarded builds, CLI, MCP and local verification.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -16,5 +16,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/starkfiber/ringoX.git"
+  },
+  "exports": {
+    "./client": "./scripts/client.mjs"
   }
 }

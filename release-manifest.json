@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0-beta.1",
+  "version": "3.0.0-beta.2",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -13,8 +13,8 @@
     },
     {
       "path": ".codex-plugin/plugin.json",
-      "bytes": 485,
-      "sha256": "93f063dc38343928f40f1afcc482ed226b08ed6cff39be2fb79ab66da0302b9e"
+      "bytes": 509,
+      "sha256": "2bb44c51c388b0e7084156ee4909275e2e680de91fd3489bcdac5b76328900d4"
     },
     {
       "path": ".gitignore",
@@ -28,8 +28,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 513,
-      "sha256": "7f862ece21299a33cde1df9b8db9c8331d97d1593b4ed2dbd391f947eda47777"
+      "bytes": 1095,
+      "sha256": "2bb67b0a6724542c349acfc2f1a2138f93c9d129013461ae6aa6281593bc12ae"
     },
     {
       "path": "LICENSE",
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4776,
-      "sha256": "f051456b9f20fec78540a39e0bfb2dc98e78d2159c323da5ecf9cdcb3e4f27e1"
+      "bytes": 10920,
+      "sha256": "07cef8fdb40e20b6a9cae853e7b9513b99f85745f87e9fc4bdb044fda8a9a721"
     },
     {
       "path": "SECURITY.md",
@@ -48,8 +48,8 @@
     },
     {
       "path": "assets/hero.svg",
-      "bytes": 878,
-      "sha256": "12c3c546e2cb4c554b2e1dd0e2ff10a2daa80ffb1bf4d3fcf4f478c83f5e9966"
+      "bytes": 1882,
+      "sha256": "a56b404b3f8c2f9aac71f52a78bf220510c955c5038886b57fc6821a198aa58f"
     },
     {
       "path": "assets/ringox-landing.jpg",
@@ -68,8 +68,8 @@
     },
     {
       "path": "docs/CAPABILITIES.md",
-      "bytes": 2218,
-      "sha256": "70a570b312130dfc6242e67475d7fb829fa017432dc7c8bff2a76fec94d7a0e6"
+      "bytes": 2258,
+      "sha256": "a7340c44d1a657c66b426d197fd64115f1d03c7804504b561e55b27387d5b328"
     },
     {
       "path": "docs/COMPARISON.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 3648,
-      "sha256": "337e7ae592dabb1ab971aab46354904154fca46eaa7cf2d235a812502a9e1578"
+      "bytes": 4862,
+      "sha256": "ab2b2504a9714ddd10f46b7fdc6eccf76f7e710c1b031d215d161b6ea3287c45"
     },
     {
       "path": "docs/USAGE.md",
@@ -98,13 +98,13 @@
     },
     {
       "path": "package.json",
-      "bytes": 473,
-      "sha256": "92dc9d1b2759a6d8041f1bec3e310cd71ee04bb887ad2dcb4f1ddda4e3177d00"
+      "bytes": 539,
+      "sha256": "64b993ec8fccfba675998021e26119e55c541292ecaaab9ada519e7fb034fe72"
     },
     {
       "path": "scripts/blueprint.mjs",
-      "bytes": 2591,
-      "sha256": "3ecaca063b7abd2f6225faa16b186a2b9a57730c792a021c88f9f6d1576725f5"
+      "bytes": 2944,
+      "sha256": "c124a0cf323f93a9986f4f09bf52358187a83c92c7e22a8c176d87ea7ac84215"
     },
     {
       "path": "scripts/cache-build.mjs",
@@ -134,7 +134,7 @@
     {
       "path": "scripts/execution.mjs",
       "bytes": 20192,
-      "sha256": "e3b76eb1cb0ac2b47eb4b2c713cf48746300115dbe45a9bcef3015c126ac316b"
+      "sha256": "aae92a31c74d603863cd4407a193aa5af1419e843628fce0c169b1b8099c43a1"
     },
     {
       "path": "scripts/install-bridge.c",
@@ -189,17 +189,17 @@
     {
       "path": "scripts/v3.mjs",
       "bytes": 14287,
-      "sha256": "c2927b6f23d3a8162f114725da63aa8e4a57266507a15bc8883cf40ed7025436"
+      "sha256": "4ad7616ceb141758cd9ada72418ed79257e379c5cabcacfd5bc324ddb049ee19"
     },
     {
       "path": "site/index.html",
-      "bytes": 3774,
-      "sha256": "61e22825975461f91406516aaf44c2bb6a0a258c9e8408b0f0eae55d6ca3b965"
+      "bytes": 15069,
+      "sha256": "483a1618193bcc3a5ab52eea62c54d71056ae0eade7195daede93de5aa26b776"
     },
     {
       "path": "site/style.css",
-      "bytes": 1691,
-      "sha256": "2e61ae110fd887f03630332a196eb50912627bbfe05406f405cbb54585dcc46a"
+      "bytes": 11184,
+      "sha256": "fda792f7f20d3b40bd69aa442e9fad0bbf1c85c6efbdfbe62bd340833ac641de"
     },
     {
       "path": "skills/ringox/SKILL.md",
@@ -208,38 +208,38 @@
     },
     {
       "path": "skills/ringox/references/design.md",
-      "bytes": 505,
-      "sha256": "721f73005ef38ed3535c9fd4a2de7b8176f17a2fc13bdbd0b9d1009b9863cdf9"
+      "bytes": 2374,
+      "sha256": "3da55db924ad0c9c78a74175caafdc3268e2751dddbd013bca19bbaed889b19c"
     },
     {
       "path": "skills/ringox/references/engineering.md",
-      "bytes": 510,
-      "sha256": "fb6c3850f52bb6ee0bcee87d59f2fa8d27286bf5ba485f8465f0a3c8cc32e206"
+      "bytes": 1827,
+      "sha256": "846e9815f0a1b37d3183a3c958dfcf7d8d1f06614fae04fee751fa50d9de0e93"
     },
     {
       "path": "skills/ringox/references/firmware.md",
-      "bytes": 507,
-      "sha256": "d7e4e06ad33e5e7ca171f640375e3e6c9654309e937936c8def03832e5f95d1c"
+      "bytes": 953,
+      "sha256": "efa5d60e937bba6695dea6d526aceb623660c881287b824db46cdede965560e5"
     },
     {
       "path": "skills/ringox/references/frameworks.md",
-      "bytes": 509,
-      "sha256": "7e835922eb7222aba30203e95efd2c121c2339d8205354732071a42e72213832"
+      "bytes": 1164,
+      "sha256": "b80140c516592afc60423304cc4c3a95d845512bc65c2a4f30ddf69d5ecd1b0f"
     },
     {
       "path": "skills/ringox/references/platforms.md",
-      "bytes": 508,
-      "sha256": "9c80d73b79c45fdc7653968a27ccc6173e73dab220ec14879b27cf15375ea07a"
+      "bytes": 1299,
+      "sha256": "c888cba293d548187a7dbe962afd9981138e802339163f5e6cf839723c23c3a8"
     },
     {
       "path": "skills/ringox/references/verification.md",
-      "bytes": 511,
-      "sha256": "eef4186540ad976097da3fb43f2bf8c5c03c47c94da397e078ae13252f94606c"
+      "bytes": 1426,
+      "sha256": "2321be9559d4fc00f576a7dde73c04ab766b55c776a41bc43a5068d9e6ff1e97"
     },
     {
       "path": "skills/ringox/registry.json",
-      "bytes": 3599,
-      "sha256": "739f5efda0f01377a3d43cdf943195b9f87bd15f71316a8a285375e02f0e7dcb"
+      "bytes": 2507,
+      "sha256": "19c75344447f7711ac89dea48664f3811de57b97106d41f2dee87f567ad75dec"
     },
     {
       "path": "skills/ringox/scripts/workbench.mjs",
@@ -285,6 +285,91 @@
       "path": "workbench/index.html",
       "bytes": 4195,
       "sha256": "bea3d499cba27f89d1ba0ae80e78f80cb07f5df0e7dd01f447f51718e6bb1649"
+    },
+    {
+      "path": "assets/native-starter-light.png",
+      "bytes": 133974,
+      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
+    },
+    {
+      "path": "assets/product-overview.jpg",
+      "bytes": 74306,
+      "sha256": "0a6299138ca00c46f617d1b7c4b594627e0209706998f0bd53969df695147357"
+    },
+    {
+      "path": "assets/mobile-walkthrough.jpg",
+      "bytes": 36587,
+      "sha256": "06b4cbe0a2ad4819df603b4ed8d9ee4d116256612f718120c194eb94e06efb08"
+    },
+    {
+      "path": "docs/DESIGN-SYSTEM.md",
+      "bytes": 1491,
+      "sha256": "af59910a44073090918655289ab68eb82311dd2ca99e47d047160a7a82f52a49"
+    },
+    {
+      "path": "docs/GETTING-STARTED.md",
+      "bytes": 5152,
+      "sha256": "772fe7673286cc916bf7b230df45dfead34661563a7353928f21dc4d89248c96"
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "bytes": 4650,
+      "sha256": "c6171912d9d4325e71892509c0182b1930ae576f1ef9aadbad73327d81353b44"
+    },
+    {
+      "path": "docs/IOS-WALKTHROUGH.md",
+      "bytes": 4463,
+      "sha256": "a9f225a965611e1f474589def5eedacf4024ac9b6a13b6a0da1d3fa4a071d2be"
+    },
+    {
+      "path": "docs/TEAM-WORKFLOWS.md",
+      "bytes": 2242,
+      "sha256": "19d643c268cf55a4ac8df6b5d6b8ac2b697ffa6f36ddf410f983b44d5e1a114d"
+    },
+    {
+      "path": "docs/TOOLS.md",
+      "bytes": 7668,
+      "sha256": "d31a0221edfd2e069126fef1aa6e308a04c27cfceb3267512ab1fe2c43e14c3d"
+    },
+    {
+      "path": "docs/tools.json",
+      "bytes": 16242,
+      "sha256": "adc85cd2cf8d0e47e3b17bb90d11d85883ebcddf61adf0d27f7f9361ce3362e2"
+    },
+    {
+      "path": "examples/agent-workflow.mjs",
+      "bytes": 455,
+      "sha256": "409afb220ff3c8f1f18ce3c5c2d7b9edc3e690494714502720e5fbf4d503ec9d"
+    },
+    {
+      "path": "scripts/client.mjs",
+      "bytes": 589,
+      "sha256": "32142920322dbbc906c5b99ebe077b1d158e3bfa1cea52fd8e49926b08a5b577"
+    },
+    {
+      "path": "scripts/reference.mjs",
+      "bytes": 1290,
+      "sha256": "b9b6c701a0c40713e406f3690a346de046b20d6825025ffb665b1e6bafc405a3"
+    },
+    {
+      "path": "site/app.js",
+      "bytes": 8005,
+      "sha256": "85eabb6cb64585f1b7ed1240a1f50b1c0f5940a21f99a08fa87eda34572a6a0b"
+    },
+    {
+      "path": "site/mark.svg",
+      "bytes": 200,
+      "sha256": "a1a646e7b304c587ae00c37badc79f1dfa714e4e395d96b1d27fc2ba4fef1233"
+    },
+    {
+      "path": "site/native-starter-light.png",
+      "bytes": 133974,
+      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
+    },
+    {
+      "path": "tests/customer-workflows.test.mjs",
+      "bytes": 3505,
+      "sha256": "c284c07a79092c511d212f01f596b9aa4db307addf97fa3dab7cd0526ae9236a"
     }
   ]
 }

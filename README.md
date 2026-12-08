@@ -1,73 +1,165 @@
-<p align="center"><img src="assets/hero.svg" alt="ringoX — Build. Verify. Renew. Keep control." width="100%"></p>
+<p align="center"><img src="assets/hero.svg" alt="ringoX — Your idea. A native app. Apple app workflows for people and coding agents." width="100%"></p>
 
-<p align="center"><strong>Native Apple workflows for people and agents.</strong><br>CLI · MCP · Codex skill · Local first · MIT</p>
+<p align="center"><strong>Build native Apple apps with your coding agent.</strong><br>SwiftUI starters, practical engineering guidance and local tools—connected through CLI, MCP and JavaScript.</p>
 
-ringoX makes native development inspectable: prepare a project, build in a guarded disposable cache, verify the resulting identity, and perform explicit device operations with local evidence. The V3 beta adds ten data-preservation, coordination and release tools.
+<p align="center"><a href="docs/GETTING-STARTED.md">Get started</a> · <a href="docs/IOS-WALKTHROUGH.md">iPhone walkthrough</a> · <a href="docs/INTEGRATIONS.md">Connect your agent</a> · <a href="docs/TOOLS.md">Tool reference</a> · <a href="docs/QUALIFICATION.md">Tested scope</a></p>
 
-## Start here
+## Make the idea tangible
+
+You have an app idea. Your agent can write code. The awkward part is connecting that code to the right native project, installed tools, build outputs and device checks.
+
+**RingoX gives that work a repeatable path.** Create a real SwiftUI starter, inspect an existing app, review the build plan, compile through a guarded cache, and verify the resulting artifact. Use the same tools yourself or give them to your coding agent.
+
+It is a good fit for:
+
+- **App creators:** turn a small, clear idea into a native project you can open and refine with an agent.
+- **Apple developers:** keep your existing source and architecture while adding explicit local build and verification steps.
+- **Agent builders:** compose 23 structured tools through stdio MCP or a local JavaScript API.
+
+## A clearer way into native development
+
+<img src="assets/product-overview.jpg" alt="RingoX product walkthrough with a real SwiftUI starter and recorded build result." width="100%">
+
+[Explore the walkthrough and integration guide →](docs/GETTING-STARTED.md)
+
+## See the native starting point
+
+<img src="assets/native-starter-light.png" alt="Actual SwiftUI starter compiled with ringoX, showing sidebar navigation, search, native controls and a ready state." width="100%">
+
+*Real macOS starter output—not a separate ringoX IDE. Included controls demonstrate navigation, search, appearance, loading, empty and retry states. Your app’s behavior and visual direction are yours to develop.*
+
+## Your first useful session
+
+### 1. Get the toolkit
 
 ```sh
 git clone https://github.com/starkfiber/ringoX.git
 cd ringoX
 sh bin/ringox doctor
-sh bin/ringox --help
 ```
 
-Requires **Node 22+**, Python 3 and the toolchain for your target. A build requires an explicitly configured mounted cache volume. iPhone work requires an authorized signing team/profile and supported USB tooling. Free provisioning limits still apply. No account or signing bypass is provided.
+Use **Node 22+ and Python 3**. Native builds also need the matching installed Apple tools and a configured mounted disposable cache volume. [Set up those prerequisites first →](docs/GETTING-STARTED.md#prepare-the-machine)
 
-Follow [setup and usage](docs/USAGE.md), then consult [capabilities](docs/CAPABILITIES.md) and [qualification](docs/QUALIFICATION.md).
+### 2. Connect your agent—or use the terminal
 
-## A practical workflow
-
-1. Inspect installed tools and physical space with `doctor`.
-2. Create a new starter, or inspect your existing project and its script/dependency trust boundary.
-3. Review `plan` before `build`. Generated outputs use CachePlus; source and keys stay outside it.
-4. Verify a signed app’s exact bundle and team before installing. Snapshot data and protect unrelated apps.
-5. Launch and test the actual app. A build or installation receipt alone is not a working-user-flow claim.
-
-```sh
-sh bin/ringox create --directory /absolute/new-project --name Demo --bundleID com.example.demo --platform macos
-sh bin/ringox plan --project /absolute/new-project
-sh bin/ringox build --project /absolute/new-project --retainArtifact true
-sh bin/ringox workbench
-```
-
-The read-only local workbench shows actual physical free space and the latest selected project’s recorded cache allocation. Set `APPLE_BLUEPRINT_PROJECT` to that project before starting; `APPLE_BLUEPRINT_PORT` selects a loopback port. These compatibility variable names remain supported.
-
-![Local workbench showing recorded cache allocation](assets/ringox-workbench.jpg)
-
-The screenshot shows a real local test run. Figures are observations, not reserved disk capacity.
-
-## Ten V3 additions
-
-| Tool | What it adds |
-| --- | --- |
-| Container snapshots | Read-only USB inventories and bounded small-file hashes. |
-| Renewal planning | Check exact signed identity before touching a device. |
-| Protected-app checks | Compare selected app identities or container inventories. |
-| Restore planning | Check declared backup files against SHA-256; no silent writes. |
-| Entitlement review | Review changed capability keys without disclosing values. |
-| Device leases | Coordinate RingoX writers; hold uncertain completion for reconciliation. |
-| Receipt journals | Audit a local hash chain; pin a head to detect tail truncation. |
-| Toolchain diagnostics | Observe actual Swift, Xcode, SDK and USB prerequisites. |
-| Bounded benchmarks | Raw samples and percentiles for selected read-only workloads. |
-| Release exports | Export an explicit product allowlist to a new local folder. |
-
-## Use from an agent
+For Codex:
 
 ```sh
 codex plugin marketplace add starkfiber/ringoX
 codex plugin add ringox@ringox
 ```
 
-For a local checkout, use its absolute path as the marketplace source. Restart/reload the agent’s plugin connection after installation. The server exposes **23 MCP tools**: 13 compatible `apple_*` operations and 10 `ringox_*` additions. Launch it with `sh scripts/launch-mcp.sh`; configure your MCP client to run that command from this checkout. The skill is `skills/ringox/SKILL.md`.
+Reload your client’s tools, then give it a concrete task:
 
-## Where it fits
+> Use ringoX to create a native macOS reading-list app in a new folder. Inspect my tools first. Keep source outside the disposable cache. Add an empty state, search and a retry state. Show me the build result, then check the actual app window.
 
-Use ringoX for explicit agent-assisted native work, cautious app renewal and reviewable local build receipts. Use xtool for its underlying iOS toolchain, Xcode for Apple’s full IDE workflow, and established CI tooling for your delivery pipeline. See the [comparison](docs/COMPARISON.md); no universal speed or feature-superiority claim is made.
+Prefer the CLI? With prerequisites ready:
 
-**This is a qualified local beta, not a blanket six-platform production certification.** Native macOS compilation and selected iPhone workflows have been exercised; broader targets and fresh-machine installation remain separately recorded gates. There is no hosted backend and no automatic upload of source, files or receipts.
+```sh
+mkdir -p "$HOME/Developer"
+sh bin/ringox create --directory "$HOME/Developer/ReadingList" --name ReadingList --bundleID com.example.readinglist --platform macos
+sh bin/ringox plan --project "$HOME/Developer/ReadingList"
+sh bin/ringox build --project "$HOME/Developer/ReadingList" --retainArtifact true
+```
 
-## Contribute
+The build result returns the **retained artifact path**. Verify and launch that exact app; do not guess a run ID. [Complete create → build → launch walkthrough →](docs/GETTING-STARTED.md)
 
-Read [CONTRIBUTING](CONTRIBUTING.md), [security boundaries](SECURITY.md) and the [license](LICENSE). CachePlus’s bundled runner retains its own MIT attribution under `vendor/cacheplus/`. Independent of Apple Inc. Original upstream tools remain credited; ringoX is not an xtool fork or a claim to reimplement every xtool capability.
+### 3. Keep developing the real app
+
+Ask the agent to inspect the source, choose the matching guide and implement one useful behavior at a time. Run `review-design` for source review leads, then test what the person using the app will actually see. Native controls and a clean build are a foundation, not a finished product.
+
+## Three interfaces, one tool contract
+
+| Interface | Use it for | Start here |
+| --- | --- | --- |
+| **CLI** | Interactive development and explicit local commands | `sh bin/ringox --help` |
+| **MCP** | Structured function/tool calling from compatible agents | `sh scripts/launch-mcp.sh` |
+| **JavaScript API** | Your own scripts, wrappers and repeatable workflows | `import { callTool } from './scripts/client.mjs'` |
+
+```js
+import { callTool, listTools } from './scripts/client.mjs';
+
+const tools = await listTools();
+const route = await callTool('apple_route', {
+  task: 'SwiftUI navigation and persistence'
+});
+console.log(tools.length, route);
+```
+
+The JavaScript client and CLI share the MCP tool dispatcher’s input validation. Existing `apple_*` tool names remain compatible; the additional `ringox_*` operations cover preservation, coordination and evidence. [Client setup, API examples and error handling →](docs/INTEGRATIONS.md)
+
+## What the tools let you do
+
+| Your task | RingoX workflow |
+| --- | --- |
+| Start a native app | Create a new SwiftUI project; inspect tools; review plan; build; verify; launch. |
+| Work on an existing app | Inspect configuration and source; keep its architecture; describe the reviewed Xcode target in `blueprint.json`. |
+| Renew an iPhone app carefully | Check exact bundle/team/profile, snapshot the selected container, install explicitly, compare preservation evidence. |
+| Give an agent useful functions | Connect 23 tools with descriptions, parameter schemas and explicit operation boundaries. |
+| Avoid repeating a completed build | Inspect supported interrupted runs and adopt only a checked retained result. |
+| Understand build storage | Route selected generated output through CachePlus and inspect recorded allocation in the local workbench. |
+| Review data and access changes | Compare protected-app metadata, container inventories and entitlement keys; verify a local restore plan. |
+| Prepare a reviewed public release | Export an explicit local file allowlist and review it before publishing. |
+
+[All 23 tools and their parameters →](docs/TOOLS.md)
+
+## Skills that help shape the app
+
+The plugin includes **one ringoX skill with six bundled guides**:
+
+| Guide | What it teaches |
+| --- | --- |
+| [Native interface design](skills/ringox/references/design.md) | Navigation, hierarchy, typography, interaction states, motion and visual acceptance. |
+| [Engineering](skills/ringox/references/engineering.md) | State ownership, async work, persistence, debugging and scoped implementation. |
+| [Platforms](skills/ringox/references/platforms.md) | Adapt layout and input for the Apple platform family. |
+| [Framework selection](skills/ringox/references/frameworks.md) | Choose APIs and capabilities from the product requirement. |
+| [Verification](skills/ringox/references/verification.md) | Separate source review, compilation, installation and real behavior checks. |
+| [Firmware boundaries](skills/ringox/references/firmware.md) | Plan read-only inspection and preserve evidence before device changes. |
+
+A keyword router helps find relevant references. The guides are instructions for the agent; they are not an autonomous UI designer or a replacement for platform testing.
+
+## What is supported?
+
+| Area | Execution today | Guidance |
+| --- | --- | --- |
+| macOS | Included SwiftUI starter and installed Swift compiler; selected native UI checks exercised | Native layout, state, search, appearance and accessibility review |
+| iOS | SwiftPM through reviewed/pinned xtool, or selected existing Xcode projects; selected physical iPhone workflows exercised | App structure, signing, device preservation and native interaction |
+| iPadOS | Requires project and device qualification for the selected route | Adaptive layouts and input patterns |
+| watchOS, tvOS, visionOS | No qualified target-specific execution route in this release | Platform-specific design and verification considerations |
+| Other hosts/clients | Compatible stdio MCP clients can connect; native-build qualification is on macOS | No blanket Windows/Linux Apple-build claim |
+
+iPhone installation still follows Apple’s account, certificate, provisioning and app-count limits. RingoX does not bypass signing. [iOS setup and an existing-project example →](docs/IOS-WALKTHROUGH.md)
+
+## Why this workflow—and what is actually faster?
+
+RingoX reduces repeated glue work: a ready project structure, reusable environment checks, one validated tool interface and supported recovery without rebuilding a completed retained artifact. It also makes the cache/source boundary explicit.
+
+| Recorded local example | Result |
+| --- | --- |
+| Native SwiftUI starter build | **4.858 seconds** end-to-end for the build operation |
+| Cache allocation recorded at completion | **67.3 MiB**; not a peak-memory or peak-storage measurement |
+| Source checks | Before/after fingerprints matched |
+| Output | Retained app; strict ad-hoc signature checked; selected native controls exercised |
+
+This is one Apple Silicon Mac run after prerequisites were installed. **No controlled end-to-end time-saving percentage or faster-than-xtool compile claim has been measured.** [Method, raw routing samples and qualification scope →](docs/QUALIFICATION.md)
+
+### Why use it alongside xtool, Xcode or CI tools?
+
+xtool supplies a build/device foundation; Xcode supplies Apple’s full IDE. RingoX adds a consistent agent-facing workflow around local native development. It is especially useful when you want the same named operations in a terminal, agent and script—with explicit cache admission and evidence you can inspect. [Compare the layers →](docs/COMPARISON.md)
+
+## Local tools, explicit destinations
+
+RingoX has no hosted account or telemetry backend. Source, credentials, signing material, app state and unique deliverables stay outside the disposable cache. Your selected AI client’s model connections, prompts, tool results and retention follow that client’s settings.
+
+The local workbench is read-only. It displays observed storage and the latest selected project’s recorded build allocation; it does not relocate macOS swap or make the entire computer’s storage automatically purgeable.
+
+## Build on it
+
+- [Getting started](docs/GETTING-STARTED.md): a complete first session and common setup fixes.
+- [iOS walkthrough](docs/IOS-WALKTHROUGH.md): SwiftPM/xtool and existing Xcode projects.
+- [Integrations](docs/INTEGRATIONS.md): Codex, compatible MCP clients and JavaScript.
+- [Team workflows](docs/TEAM-WORKFLOWS.md): project configuration, reproducibility and responsible scaling.
+- [Tool reference](docs/TOOLS.md): exact schemas and operation types.
+- [Contributing](CONTRIBUTING.md) · [Security boundaries](SECURITY.md) · [MIT license](LICENSE).
+
+The product page lives in `site/` and can be previewed on localhost. There is no notarized app download or hosted fleet service in this release. Current version: **3.0.0-beta.2**. Independent of Apple Inc.; original upstream work remains credited, including the bundled MIT CachePlus runner.
