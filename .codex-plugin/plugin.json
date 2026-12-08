@@ -1,7 +1,7 @@
 {
   "name": "ringox",
-  "version": "3.0.0-beta.1",
-  "description": "Native Apple engineering with private device guards, verified recovery and local evidence.",
+  "version": "3.0.0-beta.2",
+  "description": "Build native Apple apps with your coding agent. SwiftUI starters, guarded builds, CLI, MCP and local verification.",
   "skills": "./skills",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
