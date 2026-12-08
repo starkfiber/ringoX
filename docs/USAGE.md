@@ -5,18 +5,18 @@ Requirements: Node 22+, Python 3, Git. Native Mac/iPhone builds require the matc
 ```sh
 git clone https://github.com/starkfiber/ringoX.git
 cd ringoX
-./bin/ringox doctor
-./bin/ringox toolchain
+sh bin/ringox doctor
+sh bin/ringox toolchain
 ```
 
 ## A native app
 
 ```sh
-./bin/ringox create --directory /absolute/NewApp --name NewApp --bundleID com.example.newapp --platform macos
-./bin/ringox plan --project /absolute/NewApp
-./bin/ringox build --project /absolute/NewApp --retainArtifact true
-./bin/ringox verify-app --app /absolute/NewApp/.apple-blueprint/artifacts/RUN_ID/NewApp.app
-./bin/ringox launch --platform macos --app /absolute/NewApp/.apple-blueprint/artifacts/RUN_ID/NewApp.app
+sh bin/ringox create --directory /absolute/NewApp --name NewApp --bundleID com.example.newapp --platform macos
+sh bin/ringox plan --project /absolute/NewApp
+sh bin/ringox build --project /absolute/NewApp --retainArtifact true
+sh bin/ringox verify-app --app /absolute/NewApp/.apple-blueprint/artifacts/RUN_ID/NewApp.app
+sh bin/ringox launch --platform macos --app /absolute/NewApp/.apple-blueprint/artifacts/RUN_ID/NewApp.app
 ```
 
 `create --platform ios` creates an original SwiftUI/SwiftPM library starter for the pinned xtool backend. Set the reviewed xtool executable digest before building. Existing Xcode projects use a reviewed blueprint.json with projectFile, scheme, target and signing identity as needed. Consult doctor/plan output; source review is not a sandbox.
@@ -36,10 +36,10 @@ The runner rejects an unmounted volume. These are soft bank limits, not a physic
 Tools accept one JSON argument for complex inputs:
 
 ```sh
-./bin/ringox snapshot '{"project":"/absolute/App","udid":"DEVICE_ID","bundleID":"com.example.app","out":"/absolute/private/before.jsonl"}'
-./bin/ringox renewal-plan '{"app":"/absolute/App.app","expectedBundleID":"com.example.app","expectedTeamID":"TEAM_ID"}'
-./bin/ringox protect '{"mode":"container","before":"/absolute/private/before.jsonl","after":"/absolute/private/after.jsonl"}'
-./bin/ringox restore-plan '{"backupDirectory":"/absolute/private/data","manifest":"/absolute/private/manifest.json","destinationBundleID":"com.example.app"}'
+sh bin/ringox snapshot '{"project":"/absolute/App","udid":"DEVICE_ID","bundleID":"com.example.app","out":"/absolute/private/before.jsonl"}'
+sh bin/ringox renewal-plan '{"app":"/absolute/App.app","expectedBundleID":"com.example.app","expectedTeamID":"TEAM_ID"}'
+sh bin/ringox protect '{"mode":"container","before":"/absolute/private/before.jsonl","after":"/absolute/private/after.jsonl"}'
+sh bin/ringox restore-plan '{"backupDirectory":"/absolute/private/data","manifest":"/absolute/private/manifest.json","destinationBundleID":"com.example.app"}'
 ```
 
 Snapshot root defaults to Documents; Library is explicitly selectable. All selected paths/types/sizes are inventoried. Hashes cover small files within a 32 MiB total read budget; this is not a full archive checksum. The restore planner verifies declared file sizes/SHA-256 and rejects credentials/path traversal/symlinks. It plans only; no upload or overwrite occurs. Apple free signing still needs an Apple ID/profile and has expiry/app-count limits.
@@ -47,11 +47,11 @@ Snapshot root defaults to Documents; Library is explicitly selectable. All selec
 ## Evidence and recovery
 
 ```sh
-./bin/ringox recover-build --project /absolute/App
-./bin/ringox recover-build --project /absolute/App --confirmRecover true
-./bin/ringox receipts '{"journal":"/absolute/App/.ringox/journal.jsonl","expectedHead":"SAVED_HASH"}'
-./bin/ringox bench '{"operation":"route","samples":10}'
-./bin/ringox workbench
+sh bin/ringox recover-build --project /absolute/App
+sh bin/ringox recover-build --project /absolute/App --confirmRecover true
+sh bin/ringox receipts '{"journal":"/absolute/App/.ringox/journal.jsonl","expectedHead":"SAVED_HASH"}'
+sh bin/ringox bench '{"operation":"route","samples":10}'
+sh bin/ringox workbench
 ```
 
 Workbench is read-only literal-loopback HTTP, default port 8876. Use APPLE_BLUEPRINT_PORT for a different local port and APPLE_BLUEPRINT_PROJECT for the selected managed project. No hosted service, arbitrary file browsing or HTTP write API is supplied.

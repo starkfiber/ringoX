@@ -6,7 +6,7 @@ Status: **local beta**, not blanket production certification. Evidence from priv
 | --- | --- | --- |
 | Regression suite | 20 passed, 0 failed | Includes real child processes, cancellation, replay recovery, fresh MCP and HTTP boundary checks. |
 | Fresh stdio MCP | Initialized, listed 23 unique tools, ran a V3 benchmark and rejected invalid arguments | Does not establish every client’s plugin reload behavior. |
-| Original native macOS fixture | Swift compile and strict ad-hoc signature passed; 4.858 s end-to-end | One local run, no cross-tool compile comparison; visual app acceptance separate. |
+| Original native macOS fixture | Swift compile and strict ad-hoc signature passed; 4.858 s end-to-end | One local run, no cross-tool compile comparison; native navigation and error/retry preview observed; broader app acceptance separate. |
 | Cache routing | 68,904 KiB allocated in the CachePlus job; retained artifact 2,978,534 bytes | End-of-job allocation, not a peak measurement. Cache shares the physical SSD. |
 | Source stability | Before/after source fingerprints matched | Boundary checks, not atomic snapshots. |
 | Real read-only USB snapshot | 13,721 entries; 11,417 files; 9,067 bounded small-file hashes; digest matched prior inventory | Metadata and bounded small hashes, not full large-file rehash. No app data published. |
