@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import {recoverBuild} from '../scripts/recovery.mjs';import {sourceFingerprint} from '../scripts/execution.mjs';
+function fixture(){const p=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'apple-recovery-')));const id='11111111-1111-4111-8111-111111111111',state=path.join(p,'.apple-blueprint'),run=path.join(state,'runs',id),app=path.join(state,'artifacts',id,'Fixture.app');
+ fs.mkdirSync(run,{recursive:true});fs.mkdirSync(app,{recursive:true});fs.writeFileSync(path.join(p,'source.txt'),'original');fs.writeFileSync(path.join(app,'binary'),'synthetic-artifact');
+ fs.writeFileSync(path.join(state,'build.lock'),JSON.stringify({id,pid:2000000000}));fs.writeFileSync(path.join(run,'request.json'),JSON.stringify({project:p,fingerprint:sourceFingerprint(p)}));fs.writeFileSync(path.join(run,'runtime.json'),JSON.stringify({pid:2000000000,processGroup:2000000000}));fs.writeFileSync(path.join(run,'worker.json'),JSON.stringify({status:'built',retainedArtifact:app,retainedContent:sourceFingerprint(app,{ignoreBuildDirectories:false})}));return {p,state,run,app};}
+test('recovery refuses live owners, then adopts one receipt without rebuilding and retains lock evidence',()=>{const f=fixture();try{
+ const lock=JSON.parse(fs.readFileSync(path.join(f.state,'build.lock')));fs.writeFileSync(path.join(f.state,'build.lock'),JSON.stringify({...lock,pid:process.pid}));assert.equal(recoverBuild({project:f.p,confirmRecover:true}).status,'blocked');
+ fs.writeFileSync(path.join(f.state,'build.lock'),JSON.stringify(lock));assert.equal(recoverBuild({project:f.p}).status,'recoverable');assert.equal(fs.existsSync(path.join(f.run,'receipt.json')),false);
+ const r=recoverBuild({project:f.p,confirmRecover:true});assert.equal(r.recovered,true);assert.equal(r.rebuild,false);assert.ok(fs.existsSync(path.join(f.run,'recovered-build.lock')));assert.equal(recoverBuild({project:f.p,confirmRecover:true}).status,'no-pending-lock');
+ }finally{fs.rmSync(f.p,{recursive:true,force:true});}});
+test('recovery preserves changed inputs and artifacts rather than declaring success',()=>{for(const target of ['source','artifact']){const f=fixture();try{
+ fs.writeFileSync(target==='source'?path.join(f.p,'source.txt'):path.join(f.app,'binary'),'changed');assert.throws(()=>recoverBuild({project:f.p,confirmRecover:true}),/changed/);assert.ok(fs.existsSync(path.join(f.state,'build.lock')));assert.equal(fs.existsSync(path.join(f.run,'receipt.json')),false);
+ }finally{fs.rmSync(f.p,{recursive:true,force:true});}}});
