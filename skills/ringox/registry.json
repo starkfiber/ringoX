@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "3.0.0-beta.1",
+  "version": "3.0.0-beta.2",
   "platforms": [
     "macOS",
     "iOS",
@@ -136,33 +136,5 @@
       "frameworks": []
     }
   ],
-  "specialists": [
-    {
-      "id": "ios-interface-design",
-      "path": "references/vendor/ios-interface-design/SKILL.md",
-      "source": "https://github.com/tn/ios-interface-design",
-      "revision": "ea3c342b8cb58abe3258e88b0321eed4674a6f5d",
-      "license": "MIT",
-      "licensePath": "references/vendor/ios-interface-design/LICENSE",
-      "verification": "source-reviewed"
-    },
-    {
-      "id": "swiftui-design-tokens",
-      "path": "references/vendor/swiftui-design-tokens/SKILL.md",
-      "source": "https://github.com/eworthing/agent-skills",
-      "revision": "090e206ad8b7d1cb157380355a508e826e01655f",
-      "license": "MIT",
-      "licensePath": "references/vendor/swiftui-design-tokens/LICENSE",
-      "verification": "source-reviewed"
-    },
-    {
-      "id": "apple-tvos",
-      "path": "references/vendor/apple-tvos/SKILL.md",
-      "source": "https://github.com/eworthing/agent-skills",
-      "revision": "090e206ad8b7d1cb157380355a508e826e01655f",
-      "license": "MIT",
-      "licensePath": "references/vendor/apple-tvos/LICENSE",
-      "verification": "source-reviewed"
-    }
-  ]
+  "specialists": []
 }
