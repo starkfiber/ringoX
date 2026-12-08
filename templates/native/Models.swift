@@ -1,4 +1,5 @@
 import Foundation
+import FieldnotesRF2
 
 struct WorkspaceItem: Identifiable, Codable, Equatable {
     var id: UUID = UUID()
@@ -18,6 +19,40 @@ struct WorkspaceItem: Identifiable, Codable, Equatable {
     ]
 }
 
+struct RF2TagIndex {
+    private let ids: [String: UInt32]
+    private let tagsByItem: [UUID: [UInt32]]
+
+    init(items: [WorkspaceItem]) {
+        var ids: [String: UInt32] = [:]
+        var encoded: [UUID: [UInt32]] = [:]
+        for item in items {
+            encoded[item.id] = (item.tags ?? []).map { tag in
+                if let id = ids[tag] { return id }
+                let id = UInt32(ids.count + 1)
+                ids[tag] = id
+                return id
+            }
+        }
+        self.ids = ids
+        tagsByItem = encoded
+    }
+
+    func contains(_ tag: String, in item: WorkspaceItem) -> Bool {
+        guard let id = ids[tag], let tags = tagsByItem[item.id], !tags.isEmpty else { return false }
+        guard tags.count <= 12 else { return tags.contains(id) }
+        // The first word is the additive inverse. RF² computes wrapping equality
+        // for each tag and counts mismatches over the remaining input words.
+        return withUnsafeTemporaryAllocation(of: UInt32.self, capacity: tags.count + 1) { words in
+            words[0] = 0 &- id
+            for (offset, value) in tags.enumerated() { words[offset + 1] = value }
+            var mismatches: UInt32 = 0
+            let status = rf2_eval(words.baseAddress, words.count, UInt32(tags.count), &mismatches, nil)
+            return status == 0 ? mismatches < UInt32(tags.count) : tags.contains(id)
+        }
+    }
+}
+
 enum WorkspaceCodec {
     static func decode(_ data: Data) throws -> [WorkspaceItem] {
         try JSONDecoder().decode([WorkspaceItem].self, from: data)
@@ -32,13 +67,13 @@ enum WorkspaceCodec {
             return !tag.isEmpty && seen.insert(tag).inserted ? tag : nil
         }.prefix(12).map { $0 }
     }
-    static func filtered(_ items: [WorkspaceItem], query: String, favorites: Bool, tag: String? = nil) -> [WorkspaceItem] {
-        items.filter { item in
+    static func filtered(_ items: [WorkspaceItem], query: String, favorites: Bool, tag: String? = nil, tagIndex: RF2TagIndex? = nil) -> [WorkspaceItem] {
+        let index = tag.map { _ in tagIndex ?? RF2TagIndex(items: items) }
+        return items.filter { item in
             let tags = item.tags ?? []
-            let searchable = ([item.title, item.note, item.category] + tags).joined(separator: " ")
             return (!favorites || item.isFavorite)
-                && (tag.map { tags.contains($0) } ?? true)
-                && (query.isEmpty || searchable.localizedCaseInsensitiveContains(query))
+                && (tag.map { index?.contains($0, in: item) ?? false } ?? true)
+                && (query.isEmpty || ([item.title, item.note, item.category] + tags).joined(separator: " ").localizedCaseInsensitiveContains(query))
         }
     }
 }

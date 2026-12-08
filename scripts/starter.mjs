@@ -9,6 +9,7 @@ export const nativeSource = fs.readFileSync(new URL('../templates/native/App.swi
 export function createStarter(args) {
   if(typeof args.directory!=='string'||!path.isAbsolute(args.directory)||/[\x00-\x1f]/.test(args.directory)) throw Error('directory must be an absolute path');
   if(typeof args.name!=='string'||!/^[A-Za-z][A-Za-z0-9]{0,63}$/.test(args.name)) throw Error('name must be a Swift-safe identifier');
+  if(args.name.toLowerCase()==='fieldnotesrf2') throw Error('The name FieldnotesRF2 is reserved for the generated module');
   if(typeof args.bundleID!=='string'||!(/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(args.bundleID))) throw Error('Invalid bundleID');
   if(!['macos','ios'].includes(args.platform)) throw Error('platform must be macos or ios');
   const parent=fs.realpathSync(path.dirname(args.directory));
@@ -18,7 +19,7 @@ export function createStarter(args) {
     engine:args.platform==='macos'?'macos-swift':'xtool-ios',
     ...(args.platform==='macos'?{macBuildDriver:'swiftpm'}:{})};
   const product=args.platform==='ios'?'library':'executable',target=args.platform==='ios'?'target':'executableTarget';
-  const packageSource = `// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "${args.name}", platforms: [.macOS(.v15), .iOS(.v17)], products: [.${product}(name: "${args.name}", targets: ["${args.name}"])], targets: [.${target}(name: "${args.name}")])\n`;
+  const packageSource = `// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "${args.name}", platforms: [.macOS(.v15), .iOS(.v16)], products: [.${product}(name: "${args.name}", targets: ["${args.name}"])], targets: [.${target}(name: "${args.name}", dependencies: ["FieldnotesRF2"]), .target(name: "FieldnotesRF2")])\n`;
   const files = new Map([
     ...nativeFiles.map(file => [
       `Sources/${args.name}/${file}`,
@@ -30,6 +31,10 @@ export function createStarter(args) {
     ['.gitignore', '.build/\n.apple-blueprint/\nxtool/\n'],
     ['DESIGN-ACCEPTANCE.md', '# Native acceptance checks\n\n- [ ] Light and dark appearance\n- [ ] Large text and narrow layouts\n- [ ] Keyboard focus and VoiceOver labels\n- [ ] Reduce Motion\n- [ ] Save and relaunch\n- [ ] Search, favorites and empty results\n- [ ] Cancel an edit and confirm deletion on sample data\n'],
   ]);
+  for (const file of ['tag-membership.c','include/FieldnotesRF2.h','include/module.modulemap','LICENSE']) {
+    const output = file === 'LICENSE' ? 'RF2-LICENSE' : 'Sources/FieldnotesRF2/'+file;
+    files.set(output, fs.readFileSync(new URL('../templates/rf2/'+file, import.meta.url)));
+  }
   if (args.platform==='ios') files.set('xtool.yml', `version: 1\nbundleID: ${args.bundleID}\nskipLSP: true\n`);
   const inventory = [...files].map(([file, content]) => ({
     path: file,
@@ -52,8 +57,11 @@ export function createStarter(args) {
   // Exclusive creation also fences another caller arriving after the existence check.
   fs.mkdirSync(directory, {mode:0o700});
   try {
-    fs.mkdirSync(path.join(directory,'Sources',args.name), {recursive:true});
-    for (const [file, content] of files) fs.writeFileSync(path.join(directory,file), content, {flag:'wx'});
+    for (const [file, content] of files) {
+      const destination = path.join(directory,file);
+      fs.mkdirSync(path.dirname(destination), {recursive:true});
+      fs.writeFileSync(destination, content, {flag:'wx'});
+    }
   } catch (error) {
     throw Error(`Scaffold incomplete at ${directory}: ${error.message}. Review the partial output before retrying.`);
   }

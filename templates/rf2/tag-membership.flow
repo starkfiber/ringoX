@@ -1,0 +1,15 @@
+FLOW "Fieldnotes tag membership"
+PROFILE RF2_U32_CORE_V0
+ARITHMETIC WRAP
+FUNCTION main(data: u32[], count: u32) RETURNS u32
+  STEP target = LOAD WITH { array: data, index: 0, result: negated }
+  VAR different = 0
+  FOR i FROM 0 TO count LIMIT 12
+    STEP offset = ADD WITH { a: i, b: 1, result: position }
+    STEP tag = LOAD WITH { array: data, index: position, result: id }
+    STEP delta = ADD WITH { a: id, b: negated, result: distance }
+    STEP mismatch = NONZERO WITH { value: distance, result: bit }
+    STEP accumulate = ADD WITH { a: different, b: bit, result: different }
+  END FOR
+  RETURN different
+END

@@ -16,7 +16,7 @@ No network, account, camera, microphone, purchases or user-file access is reques
 
 ## Native navigation
 
-**iPhone:** Library and Settings tabs, a navigation stack, item details, edit sheets, a large-title library and a native search field. Swipe-back and system sheet behavior remain native. The starter targets iOS 17+.
+**iPhone:** Library and Settings tabs, a navigation stack, item details, edit sheets, a large-title library and a native search field. Swipe-back and system sheet behavior remain native. The starter targets iOS 16+.
 
 **Mac:** Sidebar/library and detail split view, keyboard selection, a New Item toolbar action with Command-N, selectable detail text and a separate Settings scene. The starter targets macOS 15+. The app entry preserves native sidebar and toolbar commands.
 

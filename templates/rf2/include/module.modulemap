@@ -1,0 +1,4 @@
+module FieldnotesRF2 {
+    header "FieldnotesRF2.h"
+    export *
+}

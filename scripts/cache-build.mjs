@@ -96,7 +96,16 @@ async function main() {
         }
         scan(path.join(plan.project,'Sources'));
         if(!sources.length)throw Error('No Swift source files');
-        await execute('/usr/bin/xcrun',['swiftc','-parse-as-library','-target',`${process.arch==='arm64'?'arm64':'x86_64'}-apple-macos15.0`,
+        const triple=`${process.arch==='arm64'?'arm64':'x86_64'}-apple-macos15.0`;
+        const kernelDirectory=path.join(plan.project,'Sources','FieldnotesRF2');
+        const kernel=path.join(kernelDirectory,'tag-membership.c');
+        const linkInputs=[];
+        if(fs.existsSync(kernel)) {
+          const object=path.join(output,'tag-membership.o');
+          await execute('/usr/bin/xcrun',['clang','-target',triple,'-O2','-c',kernel,'-o',object]);
+          linkInputs.push('-I',path.join(kernelDirectory,'include'),object);
+        }
+        await execute('/usr/bin/xcrun',['swiftc','-parse-as-library','-target',triple,...linkInputs,
           ...sources,'-module-cache-path',path.join(cache,'swift-modules'),'-o',binary,...(plan.configuration==='release'?['-O']:['-Onone','-g'])]);
       }
       fs.writeFileSync(path.join(contents,'Info.plist'),`<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>${plan.config.bundleID}</string><key>CFBundleExecutable</key><string>${plan.config.name}</string><key>CFBundleName</key><string>${plan.config.name}</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string><key>NSHighResolutionCapable</key><true/></dict></plist>`);

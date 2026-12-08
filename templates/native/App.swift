@@ -31,7 +31,7 @@ struct WorkspaceView: View {
     @State private var storageWarningDismissed = false
     private var tags: [String] { Set(store.items.flatMap { $0.tags ?? [] }).sorted() }
     private var visible: [WorkspaceItem] {
-        WorkspaceCodec.filtered(store.items, query: search, favorites: favorites, tag: selectedTag)
+        WorkspaceCodec.filtered(store.items, query: search, favorites: favorites, tag: selectedTag, tagIndex: store.tagIndex)
     }
 
     var body: some View {
@@ -92,12 +92,12 @@ struct WorkspaceView: View {
         }
         .navigationTitle("Fieldnotes")
         .searchable(text: $search, prompt: "Title, note, category or tag")
-        .onChange(of: tags) { _, available in
+        .onChange(of: tags) { available in
             if let selectedTag, !available.contains(selectedTag) { self.selectedTag = nil }
         }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("New item", systemImage: "plus") { adding = true }.accessibilityIdentifier("workspace.add")
+                Button { adding = true } label: { Label("New item", systemImage: "plus") }.accessibilityIdentifier("workspace.add")
                 #if os(macOS)
                 .keyboardShortcut("n", modifiers: .command)
                 #endif
@@ -110,7 +110,7 @@ struct WorkspaceView: View {
             Text("Keep a thought.\nMake it something.").font(.system(.largeTitle, design: .serif).bold())
             Text("A working native starter with a local library, editable notes, favorites and settings. Your next app can start here.")
                 .font(.title3).foregroundStyle(.secondary)
-            Button("Create an item", systemImage: "plus") { adding = true }.buttonStyle(.borderedProminent)
+            Button { adding = true } label: { Label("Create an item", systemImage: "plus") }.buttonStyle(.borderedProminent)
             Divider()
             Label("Local data", systemImage: "internaldrive")
             Label("Native controls", systemImage: "cursorarrow.click")

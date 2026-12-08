@@ -1,7 +1,7 @@
 {
   "name": "Fieldnotes Native Kit",
   "version": 1,
-  "targets": {"macOS": "15+", "iOS": "17+"},
+  "targets": {"macOS": "15+", "iOS": "16+"},
   "tokens": {"accentRGB": [0.48, 0.24, 0.18], "gapPoints": 16, "insetPoints": 20, "radiusPoints": 20, "motionSeconds": 0.18, "reduceMotion": "no custom animation"},
   "components": ["platform navigation", "searchable library", "semantic item row", "empty/search state", "editable detail", "validated editor", "confirmed deletion", "appearance settings"],
   "behaviors": ["create", "edit", "search", "favorite", "complete", "delete", "local persistence"],

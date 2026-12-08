@@ -100,3 +100,9 @@ The Swift store fixture verified tag normalization, tag persistence, legacy note
 A Mac SwiftPM build compiled the tags starter through CachePlus in 7.055 seconds of compiler time, with 95.75 MiB allocated in the slot. The test killed the controller after the worker retained the signed app and before the build receipt was written. Two concurrent CLI resumes recovered one receipt, kept the same executable hash and created zero new build runs. A third resume found no pending lock. Strict signature verification passed on the retained app. This was a process crash on a disposable sample.
 
 Executable SHA-256: `71f3e75252635966b615a3567076cf2a887e6b6c074b3f9266838eb20b1f0ba0`.
+
+## Embedded Fieldnotes tag filtering
+
+The SwiftPM scaffold embeds a C11 kernel emitted by the RF² Core reference backend. Both the Mac and unsigned iOS builds succeeded through CachePlus. The Mac binary exports the linked `rf2_eval` function. The Mac app saved and deduplicated `sprint, ideas, sprint`, showed only the matching note under the Sprint tag, and displayed the saved tags after relaunch. The Swift benchmark compared complete result lists, and all 130 Core fixtures matched the native RF² runtime and the reference evaluator.
+
+The iOS executable declares iOS 16.0 as its minimum. USB reported an iPhone on iOS 16.7.16, but no current provisioning profile covered the test app. No install or on-device UI pass is claimed. [Benchmark and reproduction](RF2-TAGS.md).
