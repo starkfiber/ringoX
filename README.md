@@ -14,19 +14,36 @@ It is a good fit for:
 
 - **App creators:** turn a small, clear idea into a native project you can open and refine with an agent.
 - **Apple developers:** keep your existing source and architecture while adding explicit local build and verification steps.
-- **Agent builders:** compose 23 structured tools through stdio MCP or a local JavaScript API.
+- **Agent builders:** compose 24 structured tools through stdio MCP or a local JavaScript API.
 
 ## A clearer way into native development
 
 <img src="assets/product-overview.jpg" alt="RingoX product walkthrough with a real SwiftUI starter and recorded build result." width="100%">
 
-[Explore the walkthrough and integration guide →](docs/GETTING-STARTED.md)
+[First session](docs/GETTING-STARTED.md) · [Native UI kit](docs/NATIVE-KIT.md) · [Linux / Windows](docs/HOSTS.md) · [MCP / API](docs/INTEGRATIONS.md)
 
 ## See the native starting point
 
-<img src="assets/native-starter-light.png" alt="Actual SwiftUI starter compiled with ringoX, showing sidebar navigation, search, native controls and a ready state." width="100%">
+<img src="assets/fieldnotes-mac.png" alt="Actual SwiftUI starter compiled with ringoX, showing sidebar navigation, search, native controls and a ready state." width="100%">
 
-*Real macOS starter output—not a separate ringoX IDE. Included controls demonstrate navigation, search, appearance, loading, empty and retry states. Your app’s behavior and visual direction are yours to develop.*
+*Actual Fieldnotes Mac sample, with an edited qualification note visible. The six-file kit includes local persistence, create/edit, search, favorites, completion, confirmed deletion and native settings. iPhone uses tabs and stack navigation; Mac uses a split workspace. [Explore the UI kit →](docs/NATIVE-KIT.md)*
+
+## Build an app, not just an empty window
+
+**Fieldnotes Native Kit** is included in every new iPhone or Mac project. Shared model/store, platform-specific navigation, eight reusable patterns, semantic typography and restrained reduced-motion-aware feedback. Six focused Swift files are copied into your project, with no package service or hosted account.
+
+```sh
+sh bin/ringox guide --topic kit
+sh bin/ringox guide --topic hosts
+```
+
+The same guides are callable through **`ringox_guide`** in MCP and JavaScript. The kit response includes a machine-readable component/token catalog. [Design contract](docs/NATIVE-KIT.md) · [Token catalog](docs/native-kit.json) · [Source](templates/native)
+
+## Develop from Linux and Windows, too
+
+xtool supports iOS development from Linux and Windows through WSL. Generate the RingoX SwiftPM iOS starter, then follow the official xtool SDK/build/device workflow on that host. RingoX's guarded build/install route is qualified on macOS; Linux/WSL execution remains a separate qualification step. Native Windows shell/cache execution is not claimed. Mac visual acceptance requires a Mac.
+
+[Linux & Windows walkthrough →](docs/HOSTS.md) · [Upstream xtool setup](https://xtool.sh/documentation/xtool/installation-linux/)
 
 ## Your first useful session
 
@@ -95,13 +112,13 @@ The JavaScript client and CLI share the MCP tool dispatcher’s input validation
 | Start a native app | Create a new SwiftUI project; inspect tools; review plan; build; verify; launch. |
 | Work on an existing app | Inspect configuration and source; keep its architecture; describe the reviewed Xcode target in `blueprint.json`. |
 | Renew an iPhone app carefully | Check exact bundle/team/profile, snapshot the selected container, install explicitly, compare preservation evidence. |
-| Give an agent useful functions | Connect 23 tools with descriptions, parameter schemas and explicit operation boundaries. |
+| Give an agent useful functions | Connect 24 tools with descriptions, parameter schemas and explicit operation boundaries. |
 | Avoid repeating a completed build | Inspect supported interrupted runs and adopt only a checked retained result. |
 | Understand build storage | Route selected generated output through CachePlus and inspect recorded allocation in the local workbench. |
 | Review data and access changes | Compare protected-app metadata, container inventories and entitlement keys; verify a local restore plan. |
 | Prepare a reviewed public release | Export an explicit local file allowlist and review it before publishing. |
 
-[All 23 tools and their parameters →](docs/TOOLS.md)
+[All 24 tools and their parameters →](docs/TOOLS.md)
 
 ## Skills that help shape the app
 
@@ -136,8 +153,9 @@ RingoX reduces repeated glue work: a ready project structure, reusable environme
 
 | Recorded local example | Result |
 | --- | --- |
-| Native SwiftUI starter build | **4.858 seconds** end-to-end for the build operation |
-| Cache allocation recorded at completion | **67.3 MiB**; not a peak-memory or peak-storage measurement |
+| Fieldnotes Mac sample build | **4.635 seconds** end-to-end for the build operation |
+| Unsigned iOS sample build | **9.128 seconds**; not physical-device acceptance |
+| Cache allocation recorded at completion | **67.89 MiB**; not a peak-memory or peak-storage measurement |
 | Source checks | Before/after fingerprints matched |
 | Output | Retained app; strict ad-hoc signature checked; selected native controls exercised |
 
@@ -162,4 +180,4 @@ The local workbench is read-only. It displays observed storage and the latest se
 - [Tool reference](docs/TOOLS.md): exact schemas and operation types.
 - [Contributing](CONTRIBUTING.md) · [Security boundaries](SECURITY.md) · [MIT license](LICENSE).
 
-The product page lives in `site/` and can be previewed on localhost. There is no notarized app download or hosted fleet service in this release. Current version: **3.0.0-beta.2**. Independent of Apple Inc.; original upstream work remains credited, including the bundled MIT CachePlus runner.
+The product page lives in `site/` and can be previewed on localhost. There is no notarized app download or hosted fleet service in this release. Current version: **3.0.0-beta.3**. Independent of Apple Inc.; original upstream work remains credited, including the bundled MIT CachePlus runner.

@@ -1,6 +1,121 @@
 {
-  "version": "3.0.0-beta.2",
+  "version": "3.0.0-beta.3",
   "files": [
+    {
+      "path": "assets/docs-native-kit.jpg",
+      "bytes": 102111,
+      "sha256": "a04c6f9f5531373288ee6e40892e228b529119588c22505431933bab54f681f6"
+    },
+    {
+      "path": "assets/fieldnotes-mac.png",
+      "bytes": 149360,
+      "sha256": "058e57e3413a8e567fcaacdf408eb51911629d24693e0fa8a716bebd4222efe4"
+    },
+    {
+      "path": "assets/native-kit-web.jpg",
+      "bytes": 72125,
+      "sha256": "cef534d24e1891500ea44e48cc67e663b0ed88dd19ae148806644f0632294f84"
+    },
+    {
+      "path": "docs/HOSTS.md",
+      "bytes": 3772,
+      "sha256": "7c475561d0ba1cb8f8672e0cecbca037f6d64f2c0ec157b1a87691f8be9b9c14"
+    },
+    {
+      "path": "docs/NATIVE-KIT.md",
+      "bytes": 4366,
+      "sha256": "f8f7742de579d0325daaaf5fe457475b426549624979dd7a7c05609a0871fda0"
+    },
+    {
+      "path": "docs/native-kit-builds.json",
+      "bytes": 1228,
+      "sha256": "cbf3819ee0c262f08c55b4fdb85eb1f477a514ebd57e5d1911749a7c0723b3c7"
+    },
+    {
+      "path": "docs/native-kit.json",
+      "bytes": 693,
+      "sha256": "0ed1d54296adebe38581dbd8ddeff29c7f9c9ae484670c790ea761aa5dc35216"
+    },
+    {
+      "path": "scripts/docs-site.mjs",
+      "bytes": 930,
+      "sha256": "ff5f9ad38caa426d0d8a7920406f3631cc2f77dfae60a4b2f23d6a8c647916f4"
+    },
+    {
+      "path": "scripts/guides.mjs",
+      "bytes": 946,
+      "sha256": "1bbbfdff8714079ce6e6d198a00a0843e0830fd9d44a0e0687c4c13f27894552"
+    },
+    {
+      "path": "scripts/native-store-tests.py",
+      "bytes": 1094,
+      "sha256": "c00ad9ca8763ea28a673411fb024000d555eff6b39b680cff645c455e27f7747"
+    },
+    {
+      "path": "site/docs/content.json",
+      "bytes": 42016,
+      "sha256": "52c7c32b6a0637c2dbb7e8a95aaefc7ff0615b01a788351f4ca0a6cda4654b53"
+    },
+    {
+      "path": "site/docs/docs.css",
+      "bytes": 2514,
+      "sha256": "2f85b09004d51109aa099d7f1fc7d39e99499c4f7040c3d7ca05bf40a8d816a2"
+    },
+    {
+      "path": "site/docs/docs.js",
+      "bytes": 3841,
+      "sha256": "2dd616c0e864847fdfe684030dfa39db64f0948bbfab0d862edb2375109f6b62"
+    },
+    {
+      "path": "site/docs/index.html",
+      "bytes": 1936,
+      "sha256": "d5580a778b1628cde303705d737e4693ab90bde29d5087c79dc09e75fe006112"
+    },
+    {
+      "path": "site/fieldnotes-mac.png",
+      "bytes": 149360,
+      "sha256": "058e57e3413a8e567fcaacdf408eb51911629d24693e0fa8a716bebd4222efe4"
+    },
+    {
+      "path": "templates/native/App.swift",
+      "bytes": 5138,
+      "sha256": "3e16d4dbf24bfc05d00535a6d6ab4f281e23e0b7593eee9d8bd6cf881f10f0b5"
+    },
+    {
+      "path": "templates/native/DesignSystem.swift",
+      "bytes": 1339,
+      "sha256": "15c4debdbce09b9d4b0e4556a453798e01cf70285a0006b00a3e6e0138d1c699"
+    },
+    {
+      "path": "templates/native/Detail.swift",
+      "bytes": 3239,
+      "sha256": "17c20236092286507f3ed0a50ad69f373adb8040f5c39cd084837dc52bf2e3d6"
+    },
+    {
+      "path": "templates/native/Editor.swift",
+      "bytes": 2202,
+      "sha256": "5cf16da1d92f6912450995c26d5a9b1448077c2977acd3ee3f27c92c39b3e3ed"
+    },
+    {
+      "path": "templates/native/Models.swift",
+      "bytes": 1346,
+      "sha256": "63dbb776dd472a050e5604a33131ade3c588e92b5a381f876283522af6d58923"
+    },
+    {
+      "path": "templates/native/Store.swift",
+      "bytes": 1689,
+      "sha256": "bbe5d80e331755bb254a9b6383fb2e7e0aac4965eb2cf2a628f7a7601b982f54"
+    },
+    {
+      "path": "tests/native-kit.test.mjs",
+      "bytes": 3064,
+      "sha256": "d23a669eab0ffc6d8242ea027841adaef9822da4afc1844a7c5dcd15da47d5fe"
+    },
+    {
+      "path": "tests/native/StoreChecks.swift",
+      "bytes": 2043,
+      "sha256": "d78bfee84ea895d96d1f01124c6c5819e431434f6ca18e8a924c491ce4f440d6"
+    },
     {
       "path": ".agents/plugins/marketplace.json",
       "bytes": 343,
@@ -14,7 +129,7 @@
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 509,
-      "sha256": "2bb44c51c388b0e7084156ee4909275e2e680de91fd3489bcdac5b76328900d4"
+      "sha256": "5d7372806d6d602b41c07b692d7bd0c76beb975d89e2348548c8da2dfdf2b74c"
     },
     {
       "path": ".gitignore",
@@ -28,8 +143,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 1095,
-      "sha256": "2bb67b0a6724542c349acfc2f1a2138f93c9d129013461ae6aa6281593bc12ae"
+      "bytes": 1679,
+      "sha256": "95cd36c7ff3aa4c23d380941d5fc1e504700765f1cbd2f268a2858e04436c4f7"
     },
     {
       "path": "LICENSE",
@@ -38,8 +153,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10920,
-      "sha256": "07cef8fdb40e20b6a9cae853e7b9513b99f85745f87e9fc4bdb044fda8a9a721"
+      "bytes": 12427,
+      "sha256": "fd2faf4840e7affadc24f4152cf30024409c56979bdd0bc70c8eff126b69afb6"
     },
     {
       "path": "SECURITY.md",
@@ -50,6 +165,21 @@
       "path": "assets/hero.svg",
       "bytes": 1882,
       "sha256": "a56b404b3f8c2f9aac71f52a78bf220510c955c5038886b57fc6821a198aa58f"
+    },
+    {
+      "path": "assets/mobile-walkthrough.jpg",
+      "bytes": 36587,
+      "sha256": "06b4cbe0a2ad4819df603b4ed8d9ee4d116256612f718120c194eb94e06efb08"
+    },
+    {
+      "path": "assets/native-starter-light.png",
+      "bytes": 133974,
+      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
+    },
+    {
+      "path": "assets/product-overview.jpg",
+      "bytes": 84000,
+      "sha256": "75e6cc67367555bb4a5e0af35be75d9b9c0b5605a0875abe5db7a13429cbabb3"
     },
     {
       "path": "assets/ringox-landing.jpg",
@@ -69,12 +199,32 @@
     {
       "path": "docs/CAPABILITIES.md",
       "bytes": 2258,
-      "sha256": "a7340c44d1a657c66b426d197fd64115f1d03c7804504b561e55b27387d5b328"
+      "sha256": "631cf5a982881a0cb893f5ee46125f31b3472f689e556c92e7c02937f5ce10c8"
     },
     {
       "path": "docs/COMPARISON.md",
       "bytes": 1167,
       "sha256": "395a725babbe604a70151c47192d5ef1ee2208ef223bde0dce392da4d1152f57"
+    },
+    {
+      "path": "docs/DESIGN-SYSTEM.md",
+      "bytes": 1491,
+      "sha256": "af59910a44073090918655289ab68eb82311dd2ca99e47d047160a7a82f52a49"
+    },
+    {
+      "path": "docs/GETTING-STARTED.md",
+      "bytes": 5152,
+      "sha256": "772fe7673286cc916bf7b230df45dfead34661563a7353928f21dc4d89248c96"
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "bytes": 4650,
+      "sha256": "d4fd50fbe3546054efda9f2c0768c3adfbb7423622d6370d23a2b8de974281b6"
+    },
+    {
+      "path": "docs/IOS-WALKTHROUGH.md",
+      "bytes": 4463,
+      "sha256": "a9f225a965611e1f474589def5eedacf4024ac9b6a13b6a0da1d3fa4a071d2be"
     },
     {
       "path": "docs/MVP-CHECKLIST.json",
@@ -83,8 +233,18 @@
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 4862,
-      "sha256": "ab2b2504a9714ddd10f46b7fdc6eccf76f7e710c1b031d215d161b6ea3287c45"
+      "bytes": 7521,
+      "sha256": "2d3d6eede3d7a438979e5fe4f295932573fc8b6423ef4ec974618bac9f16d037"
+    },
+    {
+      "path": "docs/TEAM-WORKFLOWS.md",
+      "bytes": 2242,
+      "sha256": "19d643c268cf55a4ac8df6b5d6b8ac2b697ffa6f36ddf410f983b44d5e1a114d"
+    },
+    {
+      "path": "docs/TOOLS.md",
+      "bytes": 7951,
+      "sha256": "fe92089915bc9cce61d370b48cbf0a41d296c7ebc9a80b2c6a2d0f8540ce5a4f"
     },
     {
       "path": "docs/USAGE.md",
@@ -97,19 +257,34 @@
       "sha256": "c504f9a8b2495ee7a22e9f7ab7223fc4fb2bf218da87399a2882a73399f0e800"
     },
     {
+      "path": "docs/tools.json",
+      "bytes": 16927,
+      "sha256": "add2e2df04fd3712f574ec92c6aa86a1a0d8fa414c766892de5f733445532c8f"
+    },
+    {
+      "path": "examples/agent-workflow.mjs",
+      "bytes": 455,
+      "sha256": "409afb220ff3c8f1f18ce3c5c2d7b9edc3e690494714502720e5fbf4d503ec9d"
+    },
+    {
       "path": "package.json",
       "bytes": 539,
-      "sha256": "64b993ec8fccfba675998021e26119e55c541292ecaaab9ada519e7fb034fe72"
+      "sha256": "2c54bd7c71a977bb516f242d902cb92068a8f7243bab57678a9f3e063b21a122"
     },
     {
       "path": "scripts/blueprint.mjs",
-      "bytes": 2944,
-      "sha256": "c124a0cf323f93a9986f4f09bf52358187a83c92c7e22a8c176d87ea7ac84215"
+      "bytes": 2974,
+      "sha256": "058d951c56e2020e5be1411d1fdc006f0316e15267ed49851859cc118247ce3d"
     },
     {
       "path": "scripts/cache-build.mjs",
       "bytes": 13329,
       "sha256": "2d8cd01e34ca338aeeb41dae5bfcfb37b3d6f24ed2ec2a22bd17321d56479fa2"
+    },
+    {
+      "path": "scripts/client.mjs",
+      "bytes": 589,
+      "sha256": "32142920322dbbc906c5b99ebe077b1d158e3bfa1cea52fd8e49926b08a5b577"
     },
     {
       "path": "scripts/container-audit.c",
@@ -134,7 +309,7 @@
     {
       "path": "scripts/execution.mjs",
       "bytes": 20192,
-      "sha256": "aae92a31c74d603863cd4407a193aa5af1419e843628fce0c169b1b8099c43a1"
+      "sha256": "dd9eed5dbf724baa65d56e64f036b2ad58ef44963c674ba65e0ec5c09494ecb1"
     },
     {
       "path": "scripts/install-bridge.c",
@@ -168,8 +343,8 @@
     },
     {
       "path": "scripts/mcp-server.mjs",
-      "bytes": 9985,
-      "sha256": "20051b5e2b031f986541c63eb941f9b0dd786dc2c215259a47b213575b7112ed"
+      "bytes": 10102,
+      "sha256": "e2fac7782769b1657977fc134eaec5b212c0163c1585593d13fbea00ec10d2d3"
     },
     {
       "path": "scripts/profile-summary.py",
@@ -182,29 +357,49 @@
       "sha256": "58343d5f66d2e0a29c654b6d3e41cbab544ffb78e905f8297fedf9596bb5290e"
     },
     {
+      "path": "scripts/reference.mjs",
+      "bytes": 1301,
+      "sha256": "ae96577de9c8805a4b53e1fd0b853fb3456742d34e24b7a03c5438de4729c9cc"
+    },
+    {
       "path": "scripts/starter.mjs",
-      "bytes": 8735,
-      "sha256": "b31ac6bb15b0dacaab19efe620f5a25044890545b4914e6f93d8ed600c33c9db"
+      "bytes": 3237,
+      "sha256": "d70f904e977b4c11d677430590b144020ff2ead315caff4f7bd0e8afa5d8bb4d"
     },
     {
       "path": "scripts/v3.mjs",
       "bytes": 14287,
-      "sha256": "4ad7616ceb141758cd9ada72418ed79257e379c5cabcacfd5bc324ddb049ee19"
+      "sha256": "4a2bd655acddd761711031cb2b56b570664e35d1cc4998865c3c4dfedf5ad767"
+    },
+    {
+      "path": "site/app.js",
+      "bytes": 9489,
+      "sha256": "5f34cb638e4fe417f9bd8c1f90e1d040c6ed33bc9d5bf3f6165ec26ef42250f5"
     },
     {
       "path": "site/index.html",
-      "bytes": 15069,
-      "sha256": "483a1618193bcc3a5ab52eea62c54d71056ae0eade7195daede93de5aa26b776"
+      "bytes": 18909,
+      "sha256": "7285b899b294aa3c189304e1c1b0c7385c23eed58deccabc3ccbde84c432e8bb"
+    },
+    {
+      "path": "site/mark.svg",
+      "bytes": 200,
+      "sha256": "a1a646e7b304c587ae00c37badc79f1dfa714e4e395d96b1d27fc2ba4fef1233"
+    },
+    {
+      "path": "site/native-starter-light.png",
+      "bytes": 133974,
+      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
     },
     {
       "path": "site/style.css",
-      "bytes": 11184,
-      "sha256": "fda792f7f20d3b40bd69aa442e9fad0bbf1c85c6efbdfbe62bd340833ac641de"
+      "bytes": 14039,
+      "sha256": "1ca156fd218900e4bbc43d62be7fc63a77c02db1ae594739abecff8ec091c210"
     },
     {
       "path": "skills/ringox/SKILL.md",
-      "bytes": 4438,
-      "sha256": "e96c7b8b4fabef1b72c2f9557aff544811cdbaac6f3627836b21430658ba8f27"
+      "bytes": 5066,
+      "sha256": "fbd2336ac9d84137aeb48ea15dd51844aebe5aadd7308181eec5dd831abbed49"
     },
     {
       "path": "skills/ringox/references/design.md",
@@ -239,7 +434,7 @@
     {
       "path": "skills/ringox/registry.json",
       "bytes": 2507,
-      "sha256": "19c75344447f7711ac89dea48664f3811de57b97106d41f2dee87f567ad75dec"
+      "sha256": "94b604c20f080c3d42bd179d4fbb9835ea39a0954dacf49ac0da33a0112abb16"
     },
     {
       "path": "skills/ringox/scripts/workbench.mjs",
@@ -247,9 +442,14 @@
       "sha256": "f8b7d6f25b429dc658f12d6bd18a83c6bf12db6cca7b6334622ff9a2d0b325fc"
     },
     {
+      "path": "tests/customer-workflows.test.mjs",
+      "bytes": 3519,
+      "sha256": "2e80b8170bd977d94bfdfb349a4a1999fce1cc75bdd5e1fe192768d42daa37ef"
+    },
+    {
       "path": "tests/interfaces.test.mjs",
       "bytes": 2820,
-      "sha256": "b52b66cbc1b11bacf0f62b2e9cffa8c2b76b9f57126768f29d2657adf55263ac"
+      "sha256": "2a4a0fe6cf656dfa11f7f764f0cd1d8d80815ed0fd5a6eab8df6ed8f9e3ceb1e"
     },
     {
       "path": "tests/managed-process.test.mjs",
@@ -285,91 +485,6 @@
       "path": "workbench/index.html",
       "bytes": 4195,
       "sha256": "bea3d499cba27f89d1ba0ae80e78f80cb07f5df0e7dd01f447f51718e6bb1649"
-    },
-    {
-      "path": "assets/native-starter-light.png",
-      "bytes": 133974,
-      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
-    },
-    {
-      "path": "assets/product-overview.jpg",
-      "bytes": 74306,
-      "sha256": "0a6299138ca00c46f617d1b7c4b594627e0209706998f0bd53969df695147357"
-    },
-    {
-      "path": "assets/mobile-walkthrough.jpg",
-      "bytes": 36587,
-      "sha256": "06b4cbe0a2ad4819df603b4ed8d9ee4d116256612f718120c194eb94e06efb08"
-    },
-    {
-      "path": "docs/DESIGN-SYSTEM.md",
-      "bytes": 1491,
-      "sha256": "af59910a44073090918655289ab68eb82311dd2ca99e47d047160a7a82f52a49"
-    },
-    {
-      "path": "docs/GETTING-STARTED.md",
-      "bytes": 5152,
-      "sha256": "772fe7673286cc916bf7b230df45dfead34661563a7353928f21dc4d89248c96"
-    },
-    {
-      "path": "docs/INTEGRATIONS.md",
-      "bytes": 4650,
-      "sha256": "c6171912d9d4325e71892509c0182b1930ae576f1ef9aadbad73327d81353b44"
-    },
-    {
-      "path": "docs/IOS-WALKTHROUGH.md",
-      "bytes": 4463,
-      "sha256": "a9f225a965611e1f474589def5eedacf4024ac9b6a13b6a0da1d3fa4a071d2be"
-    },
-    {
-      "path": "docs/TEAM-WORKFLOWS.md",
-      "bytes": 2242,
-      "sha256": "19d643c268cf55a4ac8df6b5d6b8ac2b697ffa6f36ddf410f983b44d5e1a114d"
-    },
-    {
-      "path": "docs/TOOLS.md",
-      "bytes": 7668,
-      "sha256": "d31a0221edfd2e069126fef1aa6e308a04c27cfceb3267512ab1fe2c43e14c3d"
-    },
-    {
-      "path": "docs/tools.json",
-      "bytes": 16242,
-      "sha256": "adc85cd2cf8d0e47e3b17bb90d11d85883ebcddf61adf0d27f7f9361ce3362e2"
-    },
-    {
-      "path": "examples/agent-workflow.mjs",
-      "bytes": 455,
-      "sha256": "409afb220ff3c8f1f18ce3c5c2d7b9edc3e690494714502720e5fbf4d503ec9d"
-    },
-    {
-      "path": "scripts/client.mjs",
-      "bytes": 589,
-      "sha256": "32142920322dbbc906c5b99ebe077b1d158e3bfa1cea52fd8e49926b08a5b577"
-    },
-    {
-      "path": "scripts/reference.mjs",
-      "bytes": 1290,
-      "sha256": "b9b6c701a0c40713e406f3690a346de046b20d6825025ffb665b1e6bafc405a3"
-    },
-    {
-      "path": "site/app.js",
-      "bytes": 8005,
-      "sha256": "85eabb6cb64585f1b7ed1240a1f50b1c0f5940a21f99a08fa87eda34572a6a0b"
-    },
-    {
-      "path": "site/mark.svg",
-      "bytes": 200,
-      "sha256": "a1a646e7b304c587ae00c37badc79f1dfa714e4e395d96b1d27fc2ba4fef1233"
-    },
-    {
-      "path": "site/native-starter-light.png",
-      "bytes": 133974,
-      "sha256": "f11f29063e45437bc447bd54e17659979cab715c8b03ec4da0ee2ce4847c7218"
-    },
-    {
-      "path": "tests/customer-workflows.test.mjs",
-      "bytes": 3505,
-      "sha256": "c284c07a79092c511d212f01f596b9aa4db307addf97fa3dab7cd0526ae9236a"
     }
   ]
 }
