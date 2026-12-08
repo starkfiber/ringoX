@@ -144,17 +144,17 @@
     {
       "path": "docs/NATIVE-KIT.md",
       "bytes": 4470,
-      "sha256": "002358625830fc1a6d2764c204cc0434b22a11fc90406be8655de0178d625797"
+      "sha256": "e4084004ff034e803a86f8a8532e473aeaa3718f6b2b11b8d6dc7349347fb4a9"
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 10781,
-      "sha256": "e9a97d885bd8aff782f9eabd5bc0f0a1803b75040cb7f190dbf955ad2dd81603"
+      "bytes": 11560,
+      "sha256": "66e0d72d8c6d6f01f15d8609b81fdb848f3f7fb711dc17aaf4731f9046d3feb9"
     },
     {
       "path": "docs/RF2-TAGS.md",
-      "bytes": 1690,
-      "sha256": "3794e0ba0c40cbb3f4a321b0c0802eb9880e96a37118045e5e0a8562874170a6"
+      "bytes": 3922,
+      "sha256": "3203996f55ab2de7f92cb027340497ec1cf63b28f5595a14ed0e05b63773c39e"
     },
     {
       "path": "docs/TEAM-WORKFLOWS.md",
@@ -189,7 +189,7 @@
     {
       "path": "docs/native-kit.json",
       "bytes": 693,
-      "sha256": "0ed1d54296adebe38581dbd8ddeff29c7f9c9ae484670c790ea761aa5dc35216"
+      "sha256": "4aa2eb61eaf322fc3f618df3865e9fc319d07d3110890c9f146543d20f47a450"
     },
     {
       "path": "docs/tools.json",
@@ -208,8 +208,8 @@
     },
     {
       "path": "scripts/benchmark-rebuild.py",
-      "bytes": 4814,
-      "sha256": "f837d93d46d45f96fb0e7a86f1e0f65e6a332c45c27831fbb631b3069f8cbd00"
+      "bytes": 5264,
+      "sha256": "402ad2e3e9c6c736d8cd13fabea6151522855254fc04ea57effd20ebfeb453a8"
     },
     {
       "path": "scripts/blueprint.mjs",
@@ -218,8 +218,8 @@
     },
     {
       "path": "scripts/cache-build.mjs",
-      "bytes": 14248,
-      "sha256": "893ac255819d85d79e968796125f99851f158924d57e4f377ad4029bf7d0763d"
+      "bytes": 14753,
+      "sha256": "79272a3939a347ae8ad0dca4d0f49dbbd8f57f5fd57156694fde6dea5f2bc4fa"
     },
     {
       "path": "scripts/client.mjs",
@@ -298,8 +298,8 @@
     },
     {
       "path": "scripts/native-store-tests.py",
-      "bytes": 1094,
-      "sha256": "c00ad9ca8763ea28a673411fb024000d555eff6b39b680cff645c455e27f7747"
+      "bytes": 1831,
+      "sha256": "d162a15f1ba478ab03ce95c68be69a934ec15546950b928b7b0f31d41a0b27ed"
     },
     {
       "path": "scripts/profile-summary.py",
@@ -323,8 +323,8 @@
     },
     {
       "path": "scripts/starter.mjs",
-      "bytes": 4070,
-      "sha256": "a12182420842c16a24fda169d7f3c886e04b8f98ae9083273135627371220b78"
+      "bytes": 4590,
+      "sha256": "54ab971a3321ead6529f38fac37f14d16c56de527d2f17bf3599c52b4c26e7b2"
     },
     {
       "path": "scripts/v3.mjs",
@@ -338,8 +338,8 @@
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 47128,
-      "sha256": "30d40d95435660ed7ef0ea72e74a04f3be081b7541cb61ea88c522690ff7cc5f"
+      "bytes": 47913,
+      "sha256": "c5e6f8db85d1d5fe6394bee5c333a9275d2cd988956bae4af53e9e5424927708"
     },
     {
       "path": "site/docs/docs.css",
@@ -364,7 +364,7 @@
     {
       "path": "site/index.html",
       "bytes": 18904,
-      "sha256": "85a088475412f9b7eb3bae0c67df64fe24d2a085c3985b0e0d703526549513c7"
+      "sha256": "53ac77d1497c46de2c6c18076ee24354afe53bd5325ce8740ac464054b75db30"
     },
     {
       "path": "site/mark.svg",
@@ -384,7 +384,7 @@
     {
       "path": "skills/ringox/SKILL.md",
       "bytes": 5339,
-      "sha256": "c8edf25181a4ddfffe603957f47d41f616468c6ffe324c3e723fdba9f11849bf"
+      "sha256": "470f787ef7f5c5656a7be8e519f176e0504a1feb2f503edef1c7289fafbbf111"
     },
     {
       "path": "skills/ringox/references/design.md",
@@ -428,8 +428,8 @@
     },
     {
       "path": "templates/native/App.swift",
-      "bytes": 5905,
-      "sha256": "4286f66253aca3169f153120f8648a55a0364cc1f6690db54b0bb45645f6ce33"
+      "bytes": 5962,
+      "sha256": "a4508e0b0fdec628b503add40a9c80e06fa5bf9d63f437a33573c2f668cb6e5f"
     },
     {
       "path": "templates/native/DesignSystem.swift",
@@ -438,8 +438,8 @@
     },
     {
       "path": "templates/native/Detail.swift",
-      "bytes": 3568,
-      "sha256": "8a8fe5e34970c6fd0a4712079d923af18962317c972f82aaf136aedb2f5c4c22"
+      "bytes": 3679,
+      "sha256": "a1a77be2e26d5e587ea4bd03fe918ba85e66733c39c8fb6b0f801ef490ae3e46"
     },
     {
       "path": "templates/native/Editor.swift",
@@ -448,18 +448,43 @@
     },
     {
       "path": "templates/native/Models.swift",
-      "bytes": 2078,
-      "sha256": "934e8af1f7d2e660cec2f0e8c78aa322f9ddae1299bb1d15eeaef7b3246f9d2d"
+      "bytes": 3597,
+      "sha256": "e84e18ac9ece1c1c1b18f8cbb4d6a63739850298fabdade9f91b3b6320c62c12"
     },
     {
       "path": "templates/native/Store.swift",
-      "bytes": 1762,
-      "sha256": "2ef5dde4a294b49fe4a74126e93847a920fe4c944652a6b72dc393b4c3fd40bd"
+      "bytes": 1926,
+      "sha256": "7954f62dbbd78b6c44dbfe5b980f3fe31045994906177a0bc2a1a97298717957"
+    },
+    {
+      "path": "templates/rf2/LICENSE",
+      "bytes": 1087,
+      "sha256": "439e5b1ea79a6a0a2007acf65173490db2462b238b9805abab0ee820838b23e8"
+    },
+    {
+      "path": "templates/rf2/include/FieldnotesRF2.h",
+      "bytes": 195,
+      "sha256": "3e2f9f19af21aa7ee62fd5ad02cd0bcdd24023dc0a9d0bb188ccbe4745d830b5"
+    },
+    {
+      "path": "templates/rf2/include/module.modulemap",
+      "bytes": 67,
+      "sha256": "7bbcf99d3bb850271063f469af416dfb4f6927bdc45fab0677d29ed7c3ea738f"
+    },
+    {
+      "path": "templates/rf2/tag-membership.c",
+      "bytes": 2474,
+      "sha256": "fbb229be705f1cdebaaa13dbca849e15b5ee89e85a357919683502be43f12fcf"
+    },
+    {
+      "path": "templates/rf2/tag-membership.flow",
+      "bytes": 616,
+      "sha256": "0cea3a4c5db4b0f926a2cf63f0b9c91dd19ad0af3ee43faa8a813b353aa2bc55"
     },
     {
       "path": "tests/customer-workflows.test.mjs",
       "bytes": 5061,
-      "sha256": "4b42e4b9671bc6637ea4196dd3b1127a40d153d19d775aa0a2e3925da2ab85eb"
+      "sha256": "6214a9dcaea31f05820e5bc4b1732bda9c8014140fa22b805bc6753e039e9406"
     },
     {
       "path": "tests/interfaces.test.mjs",
@@ -479,12 +504,17 @@
     {
       "path": "tests/native-kit.test.mjs",
       "bytes": 3144,
-      "sha256": "1081ab1ffc604d33601dc8c61c8f534d5897f06c387f9c31ed0fda8a2b9ccf20"
+      "sha256": "be490b0d2889eac57c2c0e930870b5d82766df3f6c45de241e897b1f93f8eada"
     },
     {
       "path": "tests/native/StoreChecks.swift",
       "bytes": 2999,
       "sha256": "a09305c7c2c0a5c3ad5e24963c5c2c7f5fa58bb3367deee809e70ec03df6047c"
+    },
+    {
+      "path": "tests/native/TagBenchmark.swift",
+      "bytes": 2159,
+      "sha256": "7eafa8d143e56508f5a6ecb9ef5ae9a7e5dfa7c615a46cfa7c0a7dab73a5b08e"
     },
     {
       "path": "tests/recovery.test.mjs",
