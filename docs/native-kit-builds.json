@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "host": "Apple Silicon macOS",
+  "release": "3.0.0-beta.3",
+  "samples": [
+    {
+      "platform": "mac",
+      "status": "built",
+      "sourceStable": true,
+      "elapsedSeconds": 4.635,
+      "compilerCommandsMs": 4285,
+      "cacheAllocatedMiB": 67.89,
+      "sourceSHA256": "5139d2ad637d168becdedc74b25776a754d3a9ac1f75c94b1ead0f749b18ad69",
+      "artifactSHA256": "5ae4041a8839f434edf2cca9cf268923d4c6e76cdd7f7526d26472cb233e97c8",
+      "signed": true,
+      "deviceInstalled": false
+    },
+    {
+      "platform": "ios",
+      "status": "built",
+      "sourceStable": true,
+      "elapsedSeconds": 9.128,
+      "compilerCommandsMs": 8624,
+      "cacheAllocatedMiB": 72.38,
+      "sourceSHA256": "d96d99d6929f00a4cfe417021cf80554e2d123893bb02a7db74cccfb2eb1688c",
+      "artifactSHA256": "8cfa05f0d0d528db41dfc8f02ea99d38601b9a018ce41fc82f9dfc16c8378033",
+      "signed": false,
+      "deviceInstalled": false
+    }
+  ],
+  "method": "One final build per target through CachePlus, outputs retained; historical failed attempts kept locally. These are build-operation durations, not project setup time or a comparative speed benchmark. iOS artifact is unsigned; no physical-device UI claim."
+}

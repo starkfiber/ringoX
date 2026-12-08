@@ -2,6 +2,16 @@
 
 All tools share input validation across CLI, MCP and the local JavaScript client. Call `sh bin/ringox tools` for schemas. Complex inputs use one JSON object. Mutating operations require a reviewed target; annotations do not replace authorization.
 
+## ringox_guide
+
+Read a bundled native UI kit, host setup or integration guide. Local read-only content; no network, build or device mutation.
+
+Read-only operation.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| topic | string (kit, hosts, start, ios, integrations) | yes |
+
 ## ringox_container_snapshot
 
 Read-only USB inventory; bounded small-file hashes. Full data stays in a new local report, summary only returned.

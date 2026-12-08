@@ -1,6 +1,6 @@
 # Put ringoX in your workflow
 
-All integrations use the same 23 tool definitions. A skill provides workflow instructions; an MCP server exposes executable operations. Neither automatically gives an agent permission to change your device or upload your files.
+All integrations use the same 24 tool definitions. A skill provides workflow instructions; an MCP server exposes executable operations. Neither automatically gives an agent permission to change your device or upload your files.
 
 ## Codex
 

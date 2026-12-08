@@ -45,3 +45,22 @@ Run `node --test tests/*.test.mjs` on Node 22+. Native build/device checks requi
 - No new device operation, native compilation, account enrollment or signing change was performed for this documentation/interface update.
 
 Fresh-machine setup, independent client acceptance and wider platform/device qualification remain open as listed above.
+
+## Native Kit sprint — 3.0.0-beta.3 (2026-12-08)
+
+**28 Node tests passed**: the existing interface/recovery/preservation checks plus source generation, all five bundled guide topics through the CLI, path/unknown-argument rejection, native kit catalog integrity and generated docs synchronization. The installed MCP server is separately smoke-tested at release.
+
+The original Fieldnotes kit now includes six Swift files, a local Codable preferences store, create/edit, search, favorites, completion, confirmation before deletion and platform-specific navigation/settings. Both final generated targets compiled through CachePlus with source fingerprints unchanged.
+
+| Target | Build operation | Cache allocated at completion | Execution scope |
+| --- | --- | --- | --- |
+| Mac | 4.635 s | 67.89 MiB | Ad-hoc signature verified; native controls exercised |
+| iOS | 9.128 s | 72.38 MiB | Unsigned iOS artifact compiled; no new physical-device acceptance |
+
+These are single final-run measurements with installed SDK/tooling, not cold setup time, sampled peak memory/disk, or comparative speed claims. Public sanitized measurements and source/artifact hashes: `native-kit-builds.json`. Earlier failed compiler attempts remain in local evidence; the initial scene conditional was corrected, then a narrow sidebar header/selected-icon contrast issue found by visual inspection was fixed and both final targets rebuilt.
+
+**Native Mac interaction observed:** Command-N opens the editor; blank title disables Save; create/save; edit cancellation preserves state; saved title/completion/favorite survive quit and relaunch; search matches note content; unmatched search shows an empty state; Favorites only filters the library; delete opens a confirmation and cancellation retains the item; Settings opens through the native menu shortcut; Light appearance selected. No claim of exhaustive VoiceOver or iOS gesture testing in this sprint.
+
+**Native store executable passed:** create, edit, persistence/reload, favorites/search, completion, blank-title refusal, deletion, Codable roundtrip and corrupt-data refusal without overwriting the original bytes. Tests use an isolated random preferences suite and clean up only that suite. Reusable Swift test source: `tests/native/StoreChecks.swift`.
+
+**Web:** interactive favorite, empty/retry and theme previews; searchable eight-page `/docs/`; guide navigation and clipboard copying checked. These web components are labelled interpretations, not native-device screenshots. Linux and Windows/WSL documentation links to xtool's upstream development route; RingoX itself still qualifies build/device execution only on macOS.

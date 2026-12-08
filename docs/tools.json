@@ -1,6 +1,33 @@
 {
   "tools": [
     {
+      "name": "ringox_guide",
+      "description": "Read a bundled native UI kit, host setup or integration guide. Local read-only content; no network, build or device mutation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "kit",
+              "hosts",
+              "start",
+              "ios",
+              "integrations"
+            ]
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
       "name": "ringox_container_snapshot",
       "description": "Read-only USB inventory; bounded small-file hashes. Full data stays in a new local report, summary only returned.",
       "inputSchema": {
