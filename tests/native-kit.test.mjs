@@ -21,5 +21,5 @@ test('all guide topics work through CLI, and invalid choices do not return priva
  const bad=spawnSync(process.execPath,[root+'scripts/blueprint.mjs','guide','--topic','/etc/passwd'],{encoding:'utf8'});assert.notEqual(bad.status,0);assert.ok(!bad.stdout.includes('root:'));
 });
 test('documentation website content is generated from current source guides',()=>{
- const r=spawnSync(process.execPath,[root+'scripts/docs-site.mjs','--check'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);const content=JSON.parse(fs.readFileSync(root+'site/docs/content.json'));assert.equal(content.pages.length,8);for(const p of content.pages)assert.equal(p.markdown,fs.readFileSync(root+'docs/'+p.file,'utf8'));
+ const r=spawnSync(process.execPath,[root+'scripts/docs-site.mjs','--check'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);const content=JSON.parse(fs.readFileSync(root+'site/docs/content.json'));assert.equal(content.pages.length,9);for(const p of content.pages)assert.equal(p.markdown,fs.readFileSync(root+'docs/'+p.file,'utf8'));
 });
