@@ -10,7 +10,7 @@ async function main() {
   const request=process.argv[2];
   if(!request||!path.isAbsolute(request)) throw Error('Expected an absolute build request');
   const original=JSON.parse(fs.readFileSync(request,'utf8'));
-  const plan=planBuild({project:original.project,configuration:original.configuration,sign:original.sign,retainArtifact:original.retainArtifact});
+  const plan=planBuild({project:original.project,configuration:original.configuration,sign:original.sign,retainArtifact:original.retainArtifact,udid:original.udid});
   if(!plan.ready || !sameInputs(plan.fingerprint,original.fingerprint)) throw Error('Admission or source changed before build');
   const tmp=process.env.TMPDIR,cache=process.env.XDG_CACHE_HOME;
   if(!tmp||!cache||path.basename(path.dirname(tmp.replace(/\/$/,'')))!==`slot-${plan.cacheLabel}`) throw Error('Worker requires its exact CachePlus slot');
