@@ -1,6 +1,6 @@
 # V3 qualification · 2026-12-08
 
-Status: **local beta**, not blanket production certification. Evidence from private app renewals stays on the owner’s Mac; the public source contains synthetic regression fixtures only.
+**3.0.0-rc.1** is the release candidate for the RingoX source package, CLI and MCP integration. The release includes the local signing preflight, SDK checks and recoverable release staging. Interruption recovery has been exercised against a local provider. Live TestFlight delivery and macOS notarization are pending. The public package contains synthetic test fixtures; private device and app evidence stays on the owner's Mac.
 
 | Check | Actual result | Limit |
 | --- | --- | --- |
