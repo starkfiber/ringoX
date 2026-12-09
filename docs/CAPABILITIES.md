@@ -10,7 +10,7 @@
 | Agent integration | CLI / stdio MCP / JavaScript | 25 shared tools, prompts/resources, strict argument validation and local evidence |
 | Storage | external or bundled MIT CachePlus bank | Explicit mounted disposable volume; no source/keys/chat relocation |
 
-Guidance covers macOS, iOS, iPadOS, watchOS, tvOS and visionOS. Native qualification is local macOS/iPhone; no independent six-platform/device certification is implied. Windows bank execution is unsupported; Linux/Windows Apple-build paths require upstream toolchain qualification. No App Store/notarization, account-free device signing, certificate revocation, automatic app uninstall or arbitrary command tool is offered.
+Guidance covers macOS, iOS, iPadOS, watchOS, tvOS and visionOS. Native qualification is local macOS/iPhone; no independent six-platform/device certification is implied. Windows bank execution is unsupported; Linux/Windows Apple-build paths require upstream toolchain qualification. The Apple release adapters accept signed exports and require separate live-account qualification. Account-free device signing, certificate revocation, automatic app uninstall and arbitrary shell tools remain outside scope.
 
 ## Preservation and coordination tools
 

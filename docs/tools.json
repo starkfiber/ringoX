@@ -350,6 +350,213 @@
       }
     },
     {
+      "name": "ringox_release_plan",
+      "description": "Check an exported Apple archive, signing evidence, Git revision and delivery prerequisites locally.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "archive": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "app-store-connect",
+              "mac-notary"
+            ]
+          },
+          "signedApp": {
+            "type": "string"
+          },
+          "expectedTeamID": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "expectedEntitlementsSHA256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "requirePrivacyManifest": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "archive",
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ringox_release_stage",
+      "description": "Promote the archive into private durable release storage using the reviewed plan SHA-256.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "archive": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "app-store-connect",
+              "mac-notary"
+            ]
+          },
+          "signedApp": {
+            "type": "string"
+          },
+          "expectedTeamID": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "string"
+          },
+          "expectedEntitlementsSHA256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "requirePrivacyManifest": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "planSHA256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "project",
+          "archive",
+          "channel",
+          "id",
+          "planSHA256"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ringox_release_deliver",
+      "description": "Explicitly submit the staged Apple archive or reconcile an interrupted delivery using its exact plan SHA-256. Performs Apple network calls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "planSHA256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rf2": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "id",
+          "planSHA256"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ringox_release_status",
+      "description": "Verify the retained release bytes and return a redacted local delivery receipt or pending state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          }
+        },
+        "required": [
+          "project",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ringox_release_staple",
+      "description": "Staple and validate a notarization ticket on a new copy of the matched signed Mac app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "planSHA256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "signedApp": {
+            "type": "string"
+          },
+          "expectedTeamID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "id",
+          "planSHA256",
+          "signedApp",
+          "expectedTeamID"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
       "name": "apple_recover_build",
       "description": "Inspect or explicitly recover a completed retained build after controller interruption; refuses live owners, changed sources/artifacts and unknown output. Never rebuilds.",
       "inputSchema": {
