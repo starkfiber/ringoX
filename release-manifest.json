@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12973,
-      "sha256": "575e56d59fb6386e621aeeaed5076b375fd57532153bf24ed472116ce63202cb"
+      "bytes": 13029,
+      "sha256": "f5353bc12b40fe0d3768b80f615531c1bed25ddb9fd2a04d9da73f54e8a92463"
     },
     {
       "path": "SECURITY.md",
@@ -98,8 +98,8 @@
     },
     {
       "path": "docs/CAPABILITIES.md",
-      "bytes": 2258,
-      "sha256": "bbce6147d6d8c0ffea711ed4bb58ae5bebd4bf9fb58f33bd3ad308c60e93a86c"
+      "bytes": 2339,
+      "sha256": "df9accd24a1f380fa35ea29f2b1b4a763029ded05d80a0286b7ace7ca6d3e528"
     },
     {
       "path": "docs/COMPARISON.md",
@@ -129,7 +129,7 @@
     {
       "path": "docs/INTEGRATIONS.md",
       "bytes": 4650,
-      "sha256": "b5a6035a8044a08829ea23d8b816f2f8123875a366c9df1213710795c136d90e"
+      "sha256": "4d112c1a6e15e440e4d68dd925d4af635f3045a5da123146aaaca6043b39f44d"
     },
     {
       "path": "docs/IOS-WALKTHROUGH.md",
@@ -152,6 +152,11 @@
       "sha256": "a245e9062535754c75993979bfe2c82dcf2d282e0f134008adc30b52c3345357"
     },
     {
+      "path": "docs/RELEASE.md",
+      "bytes": 4466,
+      "sha256": "3ee6504ed1c8ae76b096121748fe3ae1d1122efe4bb7b0f5c2d3d2f2aaa7a0ac"
+    },
+    {
       "path": "docs/RF2-TAGS.md",
       "bytes": 5034,
       "sha256": "50a13b5f84cace69886252da6d6b121d343b27d14791697c658b519da8b82b4c"
@@ -163,8 +168,8 @@
     },
     {
       "path": "docs/TOOLS.md",
-      "bytes": 8781,
-      "sha256": "1c6b3e425db3a4b4cf439fce4eb89a01013dbcc0c18714f9bcc53db44d61f204"
+      "bytes": 10854,
+      "sha256": "adf1015ed419dd77c485cecdd445ca5f23691c6fe6a24a53cab43b4d9e585ffe"
     },
     {
       "path": "docs/USAGE.md",
@@ -193,8 +198,8 @@
     },
     {
       "path": "docs/tools.json",
-      "bytes": 18729,
-      "sha256": "1b7ce151531593b90fa5e4236ece8cccd3f3c3de3e1eaee2711cbf0c84ac8e0d"
+      "bytes": 24017,
+      "sha256": "4eb1c08d4e0a9c5fa962aae800b720e728df0559b555e0f7526c5740139ddcb1"
     },
     {
       "path": "examples/agent-workflow.mjs",
@@ -213,8 +218,8 @@
     },
     {
       "path": "scripts/blueprint.mjs",
-      "bytes": 3113,
-      "sha256": "a583cc0765374b51c7c3a6926f38099abf99eefec20af6b22edc1743f03004db"
+      "bytes": 3408,
+      "sha256": "97fd022bf2a5c0e2d09e36c195168e2d7759665c8b942bc98f80b4f051a7b955"
     },
     {
       "path": "scripts/cache-build.mjs",
@@ -248,8 +253,8 @@
     },
     {
       "path": "scripts/docs-site.mjs",
-      "bytes": 930,
-      "sha256": "ff5f9ad38caa426d0d8a7920406f3631cc2f77dfae60a4b2f23d6a8c647916f4"
+      "bytes": 974,
+      "sha256": "5e3dec72424bf164f9fe85a3a254b8c217ef144fa378a6bc6bd33f5033965f8c"
     },
     {
       "path": "scripts/execution.mjs",
@@ -293,8 +298,8 @@
     },
     {
       "path": "scripts/mcp-server.mjs",
-      "bytes": 10881,
-      "sha256": "99a90318afaf50d61147ea1dd881c2321718da88c8b2e47268e89496e07322c8"
+      "bytes": 11082,
+      "sha256": "3d54849127920367465789dd6c557e5c4abe5872265ff328cf2aee9444ab592e"
     },
     {
       "path": "scripts/native-store-tests.py",
@@ -315,6 +320,26 @@
       "path": "scripts/reference.mjs",
       "bytes": 1301,
       "sha256": "ae96577de9c8805a4b53e1fd0b853fb3456742d34e24b7a03c5438de4729c9cc"
+    },
+    {
+      "path": "scripts/release-inspect.py",
+      "bytes": 2299,
+      "sha256": "c8fa722b615b507d369678d778023f6d052d21c724599710e954801ca3824fb0"
+    },
+    {
+      "path": "scripts/release-lock.py",
+      "bytes": 1019,
+      "sha256": "10861acc06f5a5554e1e549b39ec458b15582d685470b5aaff551d8e161f04e4"
+    },
+    {
+      "path": "scripts/release-tools.mjs",
+      "bytes": 2140,
+      "sha256": "dc58d2048fb3f18eb172db64b37406f74e65a6e2a655aeed295a1bb1facac9f9"
+    },
+    {
+      "path": "scripts/release.mjs",
+      "bytes": 19076,
+      "sha256": "78fe122f6480b8ef87f09b442f25ca3e89e1ff86cba2bb24a60094c42a73b844"
     },
     {
       "path": "scripts/rf2-bridge.mjs",
@@ -339,12 +364,12 @@
     {
       "path": "site/app.js",
       "bytes": 9489,
-      "sha256": "ad67de60ef0634904561ece85513128a48836acfcac26ff0666befd60ebccb8f"
+      "sha256": "28275040ef510c99a6c76aea1ba5a39d3f8f1d4bdafc607ad3f17d80aa97ae8a"
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 50988,
-      "sha256": "a6b6666915876aa1901c3e052caf02c9ee66d8c34f522a3e22da046458382e85"
+      "bytes": 57783,
+      "sha256": "be31fd551ea48b80896f5821007ee2aea8df84dde539e2d947176bcf6dff682a"
     },
     {
       "path": "site/docs/docs.css",
@@ -489,12 +514,17 @@
     {
       "path": "tests/customer-workflows.test.mjs",
       "bytes": 5061,
-      "sha256": "901d6f20f4b25a4a9dd7f9f174c1773f2e8fd5d85ad4264fdac57f6bdcbb4162"
+      "sha256": "02872ecc8724f87ff17f5297b754379a0ce1e61296bab6f3fc8c0b2c947d5989"
+    },
+    {
+      "path": "tests/fixtures/release-worker.mjs",
+      "bytes": 873,
+      "sha256": "430d0a666af5085c1c5eafbf5689d4b4d3757f850f67d7b59b72154fd77b3d00"
     },
     {
       "path": "tests/interfaces.test.mjs",
       "bytes": 2820,
-      "sha256": "591ee85687eb3fbe0bd0e22f12365bf0163a5578ce3a93e67f773bd00b0f83ab"
+      "sha256": "cef81f8683825f36702cc5f1f3703ee86a96ff6fa17fedb037e3d305802bb3f9"
     },
     {
       "path": "tests/managed-process.test.mjs",
@@ -509,7 +539,7 @@
     {
       "path": "tests/native-kit.test.mjs",
       "bytes": 3144,
-      "sha256": "be490b0d2889eac57c2c0e930870b5d82766df3f6c45de241e897b1f93f8eada"
+      "sha256": "a88cb556875ea68797f25c6c5f4e5f48c8f66435d581cadcbf6cbf4a377515ae"
     },
     {
       "path": "tests/native/StoreChecks.swift",
@@ -525,6 +555,11 @@
       "path": "tests/recovery.test.mjs",
       "bytes": 5521,
       "sha256": "8a334b3d37a4e2dd8e80fe6d738e051b20bcb9c9321fb2764802b5696408aa45"
+    },
+    {
+      "path": "tests/release.test.mjs",
+      "bytes": 6897,
+      "sha256": "ab61d4d6bb505a9b7baf5c004b1b957c301e9505975d946540fa8a91bdde90bc"
     },
     {
       "path": "tests/rf2-bridge.test.mjs",
