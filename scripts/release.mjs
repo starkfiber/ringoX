@@ -114,6 +114,18 @@ async function inspectSignedApp(metadata, app, expectedTeamID, symbols) {
   return {signatureVerified:true, entitlementsSHA256:hash(entitlements.stdout), debugSymbolsVerified:Boolean(symbols)};
 }
 
+// Apple App Store Connect requirements checked 2026-12-09.
+export function iosUploadFindings(versions) {
+  if (!Array.isArray(versions) || !versions.length ||
+      versions.some(version=>version?.platform!==2 || !Array.isArray(version.sdk) || !Array.isArray(version.minimum))) {
+    return ['IOS_DEVICE_BUILD_METADATA_REQUIRED'];
+  }
+  const findings = [];
+  if (versions.some(version=>version.sdk[0]<26)) findings.push('IOS_UPLOAD_SDK_BELOW_26');
+  if (versions.some(version=>version.minimum[0]<13)) findings.push('IOS_UPLOAD_DEPLOYMENT_TARGET_BELOW_13');
+  return findings;
+}
+
 export async function releasePlan(args, env = process.env) {
   const project = projectPath(args.project);
   cleanFile(args.archive);
@@ -129,6 +141,7 @@ export async function releasePlan(args, env = process.env) {
   const target = profile(args.channel, env);
   const platform = args.channel === 'mac-notary' ? 'macos' : 'ios';
   const findings = [];
+  if (platform==='ios') findings.push(...iosUploadFindings(metadata.buildVersions));
   if (metadata.bundleID !== bundleID || metadata.platform !== platform) findings.push('ARCHIVE_IDENTITY_MISMATCH');
   if (!safeVersion.test(metadata.version ?? '') || !safeVersion.test(metadata.build ?? '')) findings.push('INVALID_VERSION');
   if (!metadata.signatureResourcesPresent) findings.push('SIGNATURE_RESOURCES_MISSING');
@@ -148,6 +161,7 @@ export async function releasePlan(args, env = process.env) {
     requirePrivacyManifest:args.requirePrivacyManifest ?? false, validation, findings, targetPin:target ? hash(JSON.stringify(target)) : null};
   return {status:findings.length ? 'blocked' : 'planned', plan, planSHA256:hash(JSON.stringify(plan)),
     readyForDelivery: Boolean(target && !findings.length),
+    deliveryGates: target ? [] : ['APPLE_DELIVERY_CREDENTIALS_NOT_CONFIGURED'],
     availableGiB:Math.floor(physicalFree()/1024**3),
     limitation:'Archive metadata and signature resources are local checks. The recorded Git revision is the planning checkout, not a build attestation. Provider validation is separate.'};
 }
@@ -208,7 +222,7 @@ export async function promoteArtifact(run, archive, plan, planSHA256) {
   if ((await artifactDigest(dest)).sha256 !== plan.content.sha256) throw Error('Archive changed during promotion');
   const fd = fs.openSync(dest, 'r');
   try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
-  saveState(run, {plan, planSHA256, phase:'staged'});
+  saveState(run, {plan, planSHA256, phase:'staged', stagedAt:new Date().toISOString()});
 }
 
 export async function releaseStatus(args) {
@@ -218,7 +232,9 @@ export async function releaseStatus(args) {
   if (observed.sha256 !== s.plan.content.sha256) throw Error('Staged release artifact changed');
   return {status:s.receipt?'completed':s.phase, channel:s.plan.channel,
     commit:s.plan.commit, artifactSHA256:s.plan.content.sha256, planSHA256:s.planSHA256,
-    version:s.plan.metadata.version, build:s.plan.metadata.build, receipt:s.receipt ?? null,
+    version:s.plan.metadata.version, build:s.plan.metadata.build, providerState:s.lastObservation?.status ?? null,
+    stagedAt:s.stagedAt ?? null, submittedAt:s.submittedAt ?? null,
+    providerCheckedAt:s.lastObservation?.at ?? null, uploadAttempts:s.uploadAttempts ?? 0, receipt:s.receipt ?? null,
     receiptSHA256:s.receiptSHA256 ?? null,
     bastionPlan:{op:'sum_u32', values:[Number(observed.sha256===s.plan.content.sha256),
       Number(Boolean(s.receipt)),Number(Boolean(s.receipt?.rf2?.status==='verified'))]}};
@@ -242,6 +258,8 @@ export async function deliver(run, approved, provider, {rf2 = false} = {}) {
   if (s.phase === 'staged') {
     await provider.validate(artifact, s.plan);
     s.phase = 'submission-uncertain';
+    s.uploadAttempts = 1;
+    s.submittedAt = new Date().toISOString();
     saveState(run, s);
     const external = await provider.submit(artifact, s.plan);
     if (external?.id) {
@@ -251,7 +269,13 @@ export async function deliver(run, approved, provider, {rf2 = false} = {}) {
     }
   }
   observed = await provider.observe(s, artifact);
-  if (!observed || observed.status !== 'accepted') return {status:s.phase, providerState:observed?.status ?? 'unknown'};
+  const status = new Set(['accepted','rejected','processing','processing-or-rejected','operator-reconciliation-required']).has(observed?.status)
+    ? observed.status : 'unknown';
+  s.lastObservation = {status, at:new Date().toISOString()};
+  if (status !== 'accepted') {
+    saveState(run,s);
+    return {status:s.phase, providerState:status, uploadAttempts:s.uploadAttempts};
+  }
   if (!/^[a-z0-9-]{1,100}$/i.test(observed.id ?? '')) throw Error('Invalid provider receipt identity');
   if (s.external && s.external.id !== observed.id) throw Error('Provider receipt does not match the submission');
   s.receipt = {planSHA256:approved, artifactSHA256:content.sha256, channel:s.plan.channel,
