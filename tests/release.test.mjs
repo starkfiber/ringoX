@@ -133,3 +133,46 @@ test('WhatIF: process death after provider accepts, concurrent resumes, one rece
     await fs.rm(root,{recursive:true,force:true});
   }
 });
+
+test('iOS upload gate checks each executable slice and separates SDK and deployment versions', async () => {
+  const {iosUploadFindings}=await import('../scripts/release.mjs');
+  const current={platform:2,minimum:[16,0,0],sdk:[26,5,0]};
+  assert.deepEqual(iosUploadFindings([current]),[]);
+  assert.deepEqual(iosUploadFindings([current,{...current,sdk:[16,0,0]}]),['IOS_UPLOAD_SDK_BELOW_26']);
+  assert.deepEqual(iosUploadFindings([{...current,minimum:[12,9,0]}]),['IOS_UPLOAD_DEPLOYMENT_TARGET_BELOW_13']);
+  assert.deepEqual(iosUploadFindings([current,{...current,platform:7}]),['IOS_DEVICE_BUILD_METADATA_REQUIRED']);
+  assert.deepEqual(iosUploadFindings([null]),['IOS_DEVICE_BUILD_METADATA_REQUIRED']);
+});
+
+test('IPA inspector reads real load-command layouts rather than trusting Info.plist SDK labels', async () => {
+  const root = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(),'ringox-archive-metadata-')));
+  const inspector=fileURLToPath(new URL('../scripts/release-inspect.py',import.meta.url));
+  const archive=path.join(root,'fixture.ipa');
+  try {
+    await exec('python3',['-c',`
+import plistlib, struct, sys, zipfile
+
+def thin(platform, sdk):
+    command = struct.pack("<6I", 0x32, 24, platform, 16 << 16, sdk << 16, 0)
+    return struct.pack("<8I", 0xfeedfacf, 0x100000c, 0, 2, 1, len(command), 0, 0) + command
+
+a, b = thin(2, 26), thin(2, 16)
+offset = 48
+fat = (struct.pack(">2I", 0xcafebabe, 2)
+       + struct.pack(">5I", 0x100000c, 0, offset, len(a), 0)
+       + struct.pack(">5I", 0x100000c, 2, offset+len(a), len(b), 0)
+       + a + b)
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.writestr("Payload/Test.app/Info.plist", plistlib.dumps({
+        "CFBundleExecutable":"Test", "CFBundleIdentifier":"com.example.test",
+        "CFBundleShortVersionString":"1.0", "CFBundleVersion":"1", "DTSDKName":"iphoneos26.5",
+    }))
+    z.writestr("Payload/Test.app/Test",fat)
+`,archive]);
+    const result=await exec('python3',[inspector,archive]);
+    assert.deepEqual(JSON.parse(result.stdout).buildVersions,[
+      {platform:2,minimum:[16,0,0],sdk:[26,0,0]},
+      {platform:2,minimum:[16,0,0],sdk:[16,0,0]},
+    ]);
+  } finally { await fs.rm(root,{recursive:true,force:true}); }
+});
