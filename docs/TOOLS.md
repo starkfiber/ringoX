@@ -212,9 +212,20 @@ May create local output or change an explicitly selected target.
 | dryRun | boolean | no |
 | expectedPlanSHA256 | string | no |
 
+## apple_signing_preflight
+
+Check local Xcode teams, USB app capacity, development identity and an exact profile for a physical iPhone before building. Never provisions, signs or installs.
+
+Read-only operation.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| udid | string | no |
+
 ## apple_build_plan
 
-Plan a managed macOS, Xcode or xtool iOS build without executing it; identify missing tools and low-space gates.
+Plan a managed macOS, Xcode or xtool iOS build without executing it; identify missing tools and low-space gates. Pass udid to require local device signing readiness before a signed Xcode build.
 
 Read-only operation.
 
@@ -224,6 +235,7 @@ Read-only operation.
 | configuration | string (debug, release) | no |
 | sign | boolean | no |
 | retainArtifact | boolean | no |
+| udid | string | no |
 
 ## apple_build
 
@@ -237,6 +249,7 @@ May create local output or change an explicitly selected target.
 | configuration | string (debug, release) | no |
 | sign | boolean | no |
 | retainArtifact | boolean | no |
+| udid | string | no |
 
 ## apple_devices
 
