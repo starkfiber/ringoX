@@ -153,8 +153,8 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "bytes": 4466,
-      "sha256": "3ee6504ed1c8ae76b096121748fe3ae1d1122efe4bb7b0f5c2d3d2f2aaa7a0ac"
+      "bytes": 5708,
+      "sha256": "fd8063997ebe6a7694751ede6b4beac0300c927a4dbdf02503701c9969d54c10"
     },
     {
       "path": "docs/RF2-TAGS.md",
@@ -323,8 +323,8 @@
     },
     {
       "path": "scripts/release-inspect.py",
-      "bytes": 2299,
-      "sha256": "c8fa722b615b507d369678d778023f6d052d21c724599710e954801ca3824fb0"
+      "bytes": 5380,
+      "sha256": "0a44009a0ea2a4766f2c1b5b594a3bc8b14c9b4002577f611a52d7d6568bc659"
     },
     {
       "path": "scripts/release-lock.py",
@@ -338,8 +338,8 @@
     },
     {
       "path": "scripts/release.mjs",
-      "bytes": 19076,
-      "sha256": "78fe122f6480b8ef87f09b442f25ca3e89e1ff86cba2bb24a60094c42a73b844"
+      "bytes": 20398,
+      "sha256": "3156295af2fc5396cb6669f55fa534f007aa380cabbabaf6709cee93241d7a15"
     },
     {
       "path": "scripts/rf2-bridge.mjs",
@@ -368,8 +368,8 @@
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 57783,
-      "sha256": "be31fd551ea48b80896f5821007ee2aea8df84dde539e2d947176bcf6dff682a"
+      "bytes": 59031,
+      "sha256": "ee55e5c9c0da31e015114cd661d935f4fe4694bbba00f771a8905721943dc6e0"
     },
     {
       "path": "site/docs/docs.css",
@@ -558,8 +558,8 @@
     },
     {
       "path": "tests/release.test.mjs",
-      "bytes": 6897,
-      "sha256": "ab61d4d6bb505a9b7baf5c004b1b957c301e9505975d946540fa8a91bdde90bc"
+      "bytes": 9108,
+      "sha256": "49a0bbbf46c9538767c5b7d302830b940695ad9383e7815ad746751447802ef7"
     },
     {
       "path": "tests/rf2-bridge.test.mjs",
