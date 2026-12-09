@@ -145,6 +145,80 @@ May create local output or change an explicitly selected target.
 | manifest | string | yes |
 | out | string | yes |
 
+## ringox_release_plan
+
+Check an exported Apple archive, signing evidence, Git revision and delivery prerequisites locally.
+
+Read-only operation.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| archive | string | yes |
+| channel | string (app-store-connect, mac-notary) | yes |
+| signedApp | string | no |
+| expectedTeamID | string | no |
+| symbols | string | no |
+| expectedEntitlementsSHA256 | string | no |
+| requirePrivacyManifest | boolean | no |
+
+## ringox_release_stage
+
+Promote the archive into private durable release storage using the reviewed plan SHA-256.
+
+May create local output or change an explicitly selected target.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| archive | string | yes |
+| channel | string (app-store-connect, mac-notary) | yes |
+| signedApp | string | no |
+| expectedTeamID | string | no |
+| symbols | string | no |
+| expectedEntitlementsSHA256 | string | no |
+| requirePrivacyManifest | boolean | no |
+| id | string | yes |
+| planSHA256 | string | yes |
+
+## ringox_release_deliver
+
+Explicitly submit the staged Apple archive or reconcile an interrupted delivery using its exact plan SHA-256. Performs Apple network calls.
+
+May create local output or change an explicitly selected target.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| id | string | yes |
+| planSHA256 | string | yes |
+| rf2 | boolean | no |
+
+## ringox_release_status
+
+Verify the retained release bytes and return a redacted local delivery receipt or pending state.
+
+Read-only operation.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| id | string | yes |
+
+## ringox_release_staple
+
+Staple and validate a notarization ticket on a new copy of the matched signed Mac app.
+
+May create local output or change an explicitly selected target.
+
+| Parameter | Type | Required |
+| --- | --- | --- |
+| project | string | yes |
+| id | string | yes |
+| planSHA256 | string | yes |
+| signedApp | string | yes |
+| expectedTeamID | string | yes |
+
 ## apple_recover_build
 
 Inspect or explicitly recover a completed retained build after controller interruption; refuses live owners, changed sources/artifacts and unknown output. Never rebuilds.

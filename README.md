@@ -124,13 +124,13 @@ The JavaScript client and CLI share the MCP tool dispatcher’s input validation
 | Start a native app | Create a new SwiftUI project; inspect tools; review plan; build; verify; launch. |
 | Work on an existing app | Inspect configuration and source; keep its architecture; describe the reviewed Xcode target in `blueprint.json`. |
 | Renew an iPhone app carefully | Check exact bundle/team/profile, snapshot the selected container, install explicitly, compare preservation evidence. |
-| Give an agent useful functions | Connect 26 tools with descriptions, parameter schemas and explicit operation boundaries. |
+| Give an agent useful functions | Connect 31 tools with descriptions, parameter schemas and explicit operation boundaries. |
 | Avoid repeating a completed build | Inspect supported interrupted runs and adopt only a checked retained result. |
 | Understand build storage | Route selected generated output through CachePlus and inspect recorded allocation in the local workbench. |
 | Review data and access changes | Compare protected-app metadata, container inventories and entitlement keys; verify a local restore plan. |
 | Prepare a reviewed public release | Export an explicit local file allowlist and review it before publishing. |
 
-[All 26 tools and their parameters →](docs/TOOLS.md)
+[All 31 tools and their parameters →](docs/TOOLS.md) · [Build-to-upload release guide →](docs/RELEASE.md)
 
 ## Skills that help shape the app
 

@@ -10,7 +10,7 @@ import {callTool,listTools} from '../scripts/client.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const cli=(...args)=>spawnSync(process.execPath,[root+'scripts/blueprint.mjs',...args],{encoding:'utf8'});
 test('local API exposes the real tool schemas, routes guidance and rejects invalid inputs',async()=>{
- const tools=await listTools();assert.equal(tools.length,26);tools[0].name='client-local-edit';assert.notEqual((await listTools())[0].name,'client-local-edit');
+ const tools=await listTools();assert.equal(tools.length,31);tools[0].name='client-local-edit';assert.notEqual((await listTools())[0].name,'client-local-edit');
  const route=await callTool('apple_route',{task:'SwiftUI design accessibility'});assert.ok(route.references.includes('design.md'));
  await assert.rejects(()=>callTool('ringox_benchmark',{operation:'route',samples:1000}));
  await assert.rejects(()=>callTool('apple_route',{task:'SwiftUI',unknown:'refuse me'}));

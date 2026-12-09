@@ -1,10 +1,11 @@
+import {releaseTools,releaseTool} from './release-tools.mjs';
 import {rf2TagsTool,verifyTagMatches} from './rf2-bridge.mjs';
 import {guideTool,readGuide} from './guides.mjs';
 import {v3Tools,dispatchV3} from './v3.mjs';
 import readline from 'node:readline';
 import {explainRoute,inspectProject,hashFile,registry} from '../skills/ringox/scripts/workbench.mjs';
 import {dispatchExecution,VERSION} from './execution.mjs';
-const tools=[rf2TagsTool,guideTool,...v3Tools,
+const tools=[rf2TagsTool,guideTool,...v3Tools,...releaseTools,
  {name:'apple_recover_build',description:'Inspect or explicitly recover a completed retained build after controller interruption; refuses live owners, changed sources/artifacts and unknown output. Never rebuilds.',inputSchema:{type:'object',properties:{project:{type:'string'},confirmRecover:{type:'boolean'}},required:['project'],additionalProperties:false},annotations:{readOnlyHint:false,destructiveHint:false}},
  {name:'apple_route',description:'Select Apple engineering references with matching reasons.',inputSchema:{type:'object',properties:{task:{type:'string',minLength:1,maxLength:10000}},required:['task'],additionalProperties:false},annotations:{readOnlyHint:true}},
  {name:'apple_inspect_project',description:'Read configuration and heuristic findings for a user-selected local project. Does not compile or modify it.',inputSchema:{type:'object',properties:{directory:{type:'string',minLength:1}},required:['directory'],additionalProperties:false},annotations:{readOnlyHint:true}},
@@ -38,8 +39,9 @@ export async function dispatch(request,context={}){
    else if(name==='apple_route')result=explainRoute(args.task);
    else if(name==='apple_inspect_project')result=inspectProject(args.directory);
    else if(name==='apple_sha256')result=await hashFile(args.file,args.expected);
+   else if(releaseTools.some(tool=>tool.name===name))result=await releaseTool(name,args);
    else result=name.startsWith('ringox_')?await dispatchV3(name,args,context):await dispatchExecution(name,args,context);
-   return {content:[{type:'text',text:JSON.stringify(result)}],isError:name!=='apple_signing_preflight'&&['failed','blocked','cancelled'].includes(result?.status)};
+   return {content:[{type:'text',text:JSON.stringify(result)}],isError:!['apple_signing_preflight','ringox_release_plan'].includes(name)&&['failed','blocked','cancelled'].includes(result?.status)};
   }catch(e){return {content:[{type:'text',text:e.message}],isError:true};}
  }
  throw Object.assign(Error('Unsupported method'),{code:-32601});
