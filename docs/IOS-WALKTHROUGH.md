@@ -62,6 +62,26 @@ sh bin/ringox build --project /absolute/ExistingPhoneApp --sign true --retainArt
 
 The supported wrapper platforms are macOS, iOS and iOS simulator. Do not label a watchOS/tvOS/visionOS scheme as qualified merely because it belongs to an Xcode workspace.
 
+## Check signing before compiling
+
+Connect and trust the iPhone, then run the local signing check. It uses the same tool as MCP and works with a managed iOS project before any artifact exists.
+
+```sh
+sh bin/ringox signing-preflight --project /absolute/PhoneApp
+```
+
+If more than one USB device is connected, add `--udid YOUR_DEVICE_ID`. In MCP, call `apple_signing_preflight` with `project` and the optional `udid`. The check reads cached Xcode team information, the local Keychain and the iPhone app inventory. It looks for a current development profile matching the bundle, team, iPhone and local signing identity. It returns counts and blocker codes without returning account or device identifiers.
+
+| Blocker | What to check |
+| --- | --- |
+| `PERSONAL_TEAM_APP_LIMIT` | Three development apps are already visible. Use an enrolled team to keep those apps installed. |
+| `SIGNING_TEAM_NOT_AVAILABLE` or `SIGNING_TEAM_NOT_SELECTED` | Check Xcode Settings → Accounts and the project's `developmentTeam`. |
+| `MATCHING_DEVICE_PROFILE_MISSING` | Make an exact development profile available locally for this bundle, phone and signing identity. |
+| `TARGET_ALREADY_INSTALLED` | Review the existing app with the separate renewal workflow. |
+| `DEVICE_NOT_CONNECTED` or `DEVICE_INVENTORY_UNAVAILABLE` | Check USB, trust and unlock state. The probe uses `idevice_id` and `ideviceinstaller`. |
+
+For a signed **Xcode** build intended for a specific iPhone, add `--udid YOUR_DEVICE_ID` to both `plan` and `build` with `--sign true`. RingoX blocks before starting a build when the preflight fails and checks again in the build worker. The preflight itself never provisions or installs. A ready result only establishes local evidence. Apple may still reject signing, and the xtool backend has its own account and identity requirements.
+
 ## Before physical installation
 
 1. Connect/unlock/trust the selected device through the normal Apple workflow.

@@ -494,8 +494,30 @@
       }
     },
     {
+      "name": "apple_signing_preflight",
+      "description": "Check local Xcode teams, USB app capacity, development identity and an exact profile for a physical iPhone before building. Never provisions, signs or installs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "udid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
       "name": "apple_build_plan",
-      "description": "Plan a managed macOS, Xcode or xtool iOS build without executing it; identify missing tools and low-space gates.",
+      "description": "Plan a managed macOS, Xcode or xtool iOS build without executing it; identify missing tools and low-space gates. Pass udid to require local device signing readiness before a signed Xcode build.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -514,6 +536,9 @@
           },
           "retainArtifact": {
             "type": "boolean"
+          },
+          "udid": {
+            "type": "string"
           }
         },
         "required": [
@@ -546,6 +571,9 @@
           },
           "retainArtifact": {
             "type": "boolean"
+          },
+          "udid": {
+            "type": "string"
           }
         },
         "required": [

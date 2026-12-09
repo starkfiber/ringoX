@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 12973,
-      "sha256": "7014503426448c5c78e59c555aa89185b4cd0efb35dd40429eee3d9324d7b912"
+      "sha256": "575e56d59fb6386e621aeeaed5076b375fd57532153bf24ed472116ce63202cb"
     },
     {
       "path": "SECURITY.md",
@@ -129,12 +129,12 @@
     {
       "path": "docs/INTEGRATIONS.md",
       "bytes": 4650,
-      "sha256": "365539e7160600870e96c384fbab5c1947a9e35143ec768d6d3e2910e3800812"
+      "sha256": "b5a6035a8044a08829ea23d8b816f2f8123875a366c9df1213710795c136d90e"
     },
     {
       "path": "docs/IOS-WALKTHROUGH.md",
-      "bytes": 4463,
-      "sha256": "a9f225a965611e1f474589def5eedacf4024ac9b6a13b6a0da1d3fa4a071d2be"
+      "bytes": 6291,
+      "sha256": "c1c23ca49e244cfa4a87f7ef38473a9a4d16e6e54368410c9c60bc7375a2186d"
     },
     {
       "path": "docs/MVP-CHECKLIST.json",
@@ -163,8 +163,8 @@
     },
     {
       "path": "docs/TOOLS.md",
-      "bytes": 8339,
-      "sha256": "45dd8cfb0491c5c8e6a0cd79b6227467a090dc8849f57fbceaca26f2a985fe1d"
+      "bytes": 8781,
+      "sha256": "1c6b3e425db3a4b4cf439fce4eb89a01013dbcc0c18714f9bcc53db44d61f204"
     },
     {
       "path": "docs/USAGE.md",
@@ -193,8 +193,8 @@
     },
     {
       "path": "docs/tools.json",
-      "bytes": 17915,
-      "sha256": "09a2b69025e78f60618512927d20b6860f2e925f1e79f8a55802537080ec93d0"
+      "bytes": 18729,
+      "sha256": "1b7ce151531593b90fa5e4236ece8cccd3f3c3de3e1eaee2711cbf0c84ac8e0d"
     },
     {
       "path": "examples/agent-workflow.mjs",
@@ -213,13 +213,13 @@
     },
     {
       "path": "scripts/blueprint.mjs",
-      "bytes": 3046,
-      "sha256": "80b836e2b6727dd54be912f5c03ea78ad9f9c95f53889019ea0a772b491bb4c6"
+      "bytes": 3113,
+      "sha256": "a583cc0765374b51c7c3a6926f38099abf99eefec20af6b22edc1743f03004db"
     },
     {
       "path": "scripts/cache-build.mjs",
-      "bytes": 14753,
-      "sha256": "79272a3939a347ae8ad0dca4d0f49dbbd8f57f5fd57156694fde6dea5f2bc4fa"
+      "bytes": 14772,
+      "sha256": "558112733f6e49d6b371de8381a2461660463d15ef5ecd1a2ba3702fe7791219"
     },
     {
       "path": "scripts/client.mjs",
@@ -253,8 +253,8 @@
     },
     {
       "path": "scripts/execution.mjs",
-      "bytes": 20830,
-      "sha256": "19d5bf80345de35d3b91b8aff1e78499f9f71ec2a629953ba0cfb619b53fc2fa"
+      "bytes": 22484,
+      "sha256": "dfb87d5344a2f2ec4a6c8f5bfda600d291e6e06983a257f07f86e37ae3ba9ae9"
     },
     {
       "path": "scripts/guides.mjs",
@@ -293,8 +293,8 @@
     },
     {
       "path": "scripts/mcp-server.mjs",
-      "bytes": 10348,
-      "sha256": "6cec11b1552fad1ca6d7ea57836ec12a4857f036466307b16e03a44f8e4edf6f"
+      "bytes": 10881,
+      "sha256": "99a90318afaf50d61147ea1dd881c2321718da88c8b2e47268e89496e07322c8"
     },
     {
       "path": "scripts/native-store-tests.py",
@@ -322,6 +322,11 @@
       "sha256": "006596803f8db3cf9bc69e6e12c67a49a8ff2d30c584b6bdff6fea53d20f1cf9"
     },
     {
+      "path": "scripts/signing-preflight.py",
+      "bytes": 6924,
+      "sha256": "944ec974f588667522cf3bfd1d632c64a0361b8d26353329b670e5f648afe43a"
+    },
+    {
       "path": "scripts/starter.mjs",
       "bytes": 4590,
       "sha256": "54ab971a3321ead6529f38fac37f14d16c56de527d2f17bf3599c52b4c26e7b2"
@@ -334,12 +339,12 @@
     {
       "path": "site/app.js",
       "bytes": 9489,
-      "sha256": "8a0e9f8da35b62f5d7d42a73e24891c0ecc169ebaa1537bd1fd31938a3e79775"
+      "sha256": "ad67de60ef0634904561ece85513128a48836acfcac26ff0666befd60ebccb8f"
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 48685,
-      "sha256": "32c59ab9dc8f239739b0c45a7874d6314e33fe43a91e259dacd8c32ebc2bae45"
+      "bytes": 50988,
+      "sha256": "a6b6666915876aa1901c3e052caf02c9ee66d8c34f522a3e22da046458382e85"
     },
     {
       "path": "site/docs/docs.css",
@@ -484,12 +489,12 @@
     {
       "path": "tests/customer-workflows.test.mjs",
       "bytes": 5061,
-      "sha256": "6214a9dcaea31f05820e5bc4b1732bda9c8014140fa22b805bc6753e039e9406"
+      "sha256": "901d6f20f4b25a4a9dd7f9f174c1773f2e8fd5d85ad4264fdac57f6bdcbb4162"
     },
     {
       "path": "tests/interfaces.test.mjs",
       "bytes": 2820,
-      "sha256": "a5ea51e26abbfdc60821fc1269ea87141053978a56453870c2487ad2da2960d5"
+      "sha256": "591ee85687eb3fbe0bd0e22f12365bf0163a5578ce3a93e67f773bd00b0f83ab"
     },
     {
       "path": "tests/managed-process.test.mjs",
@@ -525,6 +530,11 @@
       "path": "tests/rf2-bridge.test.mjs",
       "bytes": 1328,
       "sha256": "6a21f68273c5fb400874a148991504d8b274ea634ead79e7583206611764da83"
+    },
+    {
+      "path": "tests/signing-preflight.test.mjs",
+      "bytes": 3416,
+      "sha256": "2a08ceda853ee28f67f70f99a297fcfc41757113dfaea97b71d8708861c43e6a"
     },
     {
       "path": "tests/v3.test.mjs",

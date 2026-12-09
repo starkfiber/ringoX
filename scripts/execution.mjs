@@ -157,6 +157,31 @@ export function sourceFingerprint(project,{ignoreBuildDirectories=true}={}) {
   return {sha256:crypto.createHash('sha256').update(JSON.stringify(records)).digest('hex'),metadataSha256:crypto.createHash('sha256').update(JSON.stringify(metadata)).digest('hex'),files:records.length,bytes};
 }
 export function sameInputs(a,b){return a.sha256===b.sha256&&a.metadataSha256===b.metadataSha256;}
+const USB_ID = /^(?:[a-f0-9]{40}|[a-f0-9]{8}-[a-f0-9]{16})$/i;
+
+export function signingPreflight(args, { config, python = findExecutable('python3') } = {}) {
+  if (args.udid !== undefined) requireString(args.udid, 'udid', USB_ID);
+  config ??= configFor(projectPath(args.project));
+  if (config.platform !== 'ios') throw Error('Signing preflight requires a physical iOS target');
+  if (config.developmentTeam !== undefined) requireString(config.developmentTeam, 'developmentTeam', /^[A-Z0-9]{10}$/);
+  const probe = fileURLToPath(new URL('./signing-preflight.py', import.meta.url));
+  if (process.platform === 'darwin' && python) {
+    const result = runProcess(python, [probe], {
+      input: JSON.stringify([config.bundleID, config.developmentTeam ?? null, args.udid ?? null]),
+      stdio: ['pipe', 'pipe', 'pipe'],
+      timeout: 25000,
+    });
+    if (result.ok) {
+      return {
+        ...JSON.parse(result.stdout),
+        engine: config.engine,
+        scope: 'Local development signing evidence only. Does not provision, sign, install or verify backend authorization.',
+      };
+    }
+  }
+  return {status: 'blocked', gates: ['SIGNING_PROBE_UNAVAILABLE']};
+}
+
 export function planBuild(args,{tools,free=physicalFree(),cacheStatus}={}) {
   const project=projectPath(args.project);const config=configFor(project);
   const policy=qualificationPolicy(project);tools??=toolsOnHost(project);const floor=(policy?.minimumFreeGiB??40)*1024**3;
@@ -167,6 +192,12 @@ export function planBuild(args,{tools,free=physicalFree(),cacheStatus}={}) {
   if(args.retainArtifact!==undefined&&typeof args.retainArtifact!=='boolean')throw Error('retainArtifact must be boolean');
   if(args.sign && config.engine!=='xtool-ios'&&!(config.engine==='xcode'&&config.platform==='ios')) throw Error('Signing requires the xtool or Xcode iOS backend');
   if(args.sign&&config.engine==='xcode'&&(!/^[A-Z0-9]{10}$/.test(config.developmentTeam??'')||config.allowProvisioningUpdates!==true))throw Error('Xcode signing requires an explicit developmentTeam and allowProvisioningUpdates consent in project configuration');
+  let deviceSigning;
+  if(args.udid!==undefined){
+    if(!args.sign || config.engine!=='xcode') throw Error('A device-scoped build requires --sign true and the managed Xcode backend');
+    deviceSigning=signingPreflight(args,{config,python:tools.python});
+    gates.push(...deviceSigning.gates);
+  }
   if(process.platform!=='darwin') gates.push('This release qualifies execution only on macOS');
   if(free<floor) gates.push(`Less than ${policy?.minimumFreeGiB??40} GiB physically free`);
   if(!tools.python||!fs.existsSync(tools.bank)) gates.push('CachePlus bank runner unavailable');
@@ -189,7 +220,7 @@ export function planBuild(args,{tools,free=physicalFree(),cacheStatus}={}) {
   assertWritableTree(project,'.apple-blueprint');
   const fingerprint=sourceFingerprint(project);
   return {version:VERSION,project,config,configuration,buildDriver:config.engine==='macos-swift'?(config.macBuildDriver??'swiftc'):config.engine,sign:args.sign??false,retainArtifact:args.retainArtifact??false,fingerprint,
-    freeGiB:Number((free/1024**3).toFixed(2)),ready:gates.length===0,gates,
+    ...(deviceSigning?{deviceSigning}:{}),freeGiB:Number((free/1024**3).toFixed(2)),ready:gates.length===0,gates,
     cacheLabel:`apple-${crypto.createHash('sha256').update(project).digest('hex').slice(0,16)}`,
     warnings:[...(args.sign?['Review the signed artifact identity before installing']:[]),
       ...(config.macBuildDriver==='swiftpm'?['SwiftPM evaluates Package.swift and can execute declared build plugins. Review the package before building.']:[])],
@@ -218,7 +249,7 @@ export async function build(args,{signal}={}) {
   try {
     fs.writeFileSync(fd,JSON.stringify({pid:process.pid,id,startedAt:new Date().toISOString()}));
     fs.mkdirSync(runDir,{recursive:true,mode:0o700});
-    const request=path.join(runDir,'request.json');fs.writeFileSync(request,JSON.stringify(plan,null,2),{mode:0o600,flag:'wx'});
+    const request=path.join(runDir,'request.json');fs.writeFileSync(request,JSON.stringify({...plan,udid:args.udid},null,2),{mode:0o600,flag:'wx'});
     const startedAt=new Date().toISOString();
     // CachePlus owns process-group lifetime and low-space termination. Do not time out only its parent.
     const result=await runManaged(tools.python,[tools.bank,'run',plan.cacheLabel,'--',process.execPath,WORKER,request],{cwd:plan.project,cancelFile:path.join(runDir,'cancel.request'),signal,env:cacheEnvironment(policy)});
@@ -258,11 +289,12 @@ export function designReview(args) {
     visualAcceptance:'not-tested',note:'No aesthetic score or accessibility pass is inferred from source patterns.'};
 }
 export function dispatchExecution(name,args,context={}) {
-  const keys={apple_recover_build:['project','confirmRecover'],apple_doctor:[],apple_create_app:['directory','name','bundleID','platform','dryRun','expectedPlanSHA256'],apple_build_plan:['project','configuration','sign','retainArtifact'],apple_build:['project','configuration','sign','retainArtifact'],apple_devices:[],apple_design_review:['project'],apple_verify_app:['app'],apple_install:['app','expectedBundleID','expectedTeamID','udid','backend','confirmInstall','project','update'],apple_launch:['platform','app','bundleID','udid']}[name];
+  const keys={apple_recover_build:['project','confirmRecover'],apple_doctor:[],apple_create_app:['directory','name','bundleID','platform','dryRun','expectedPlanSHA256'],apple_signing_preflight:['project','udid'],apple_build_plan:['project','configuration','sign','retainArtifact','udid'],apple_build:['project','configuration','sign','retainArtifact','udid'],apple_devices:[],apple_design_review:['project'],apple_verify_app:['app'],apple_install:['app','expectedBundleID','expectedTeamID','udid','backend','confirmInstall','project','update'],apple_launch:['platform','app','bundleID','udid']}[name];
   if(!keys||!args||typeof args!=='object'||Array.isArray(args))throw Error('Invalid operation or arguments');
   for(const key of Object.keys(args))if(!keys.includes(key))throw Error(`Unexpected ${key}`);
   if(name==='apple_doctor')return doctor();
   if(name==='apple_create_app')return createStarter(args);
+  if(name==='apple_signing_preflight')return signingPreflight(args);
   if(name==='apple_build_plan')return planBuild(args);
   if(name==='apple_build')return build(args,context).then(result=>{if(result.receiptPath)result.audit=appendJournal(result.project,'build',{status:result.status,id:result.id,sourceStable:result.sourceStable});return result;});
   if(name==='apple_devices')return listDevices();
