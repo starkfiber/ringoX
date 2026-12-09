@@ -61,8 +61,10 @@ Review the generated file list, then rerun with `--expectedPlanSHA256` and the r
 
 ### 1. Get the toolkit
 
+Download the checked source archive and its SHA-256 file from [GitHub Releases](https://github.com/starkfiber/ringoX/releases/tag/v3.0.0-rc.1), or clone the release tag below.
+
 ```sh
-git clone https://github.com/starkfiber/ringoX.git
+git clone --branch v3.0.0-rc.1 https://github.com/starkfiber/ringoX.git
 cd ringoX
 sh bin/ringox doctor
 ```
@@ -192,4 +194,4 @@ The local workbench is read-only. It displays observed storage and the latest se
 - [Tool reference](docs/TOOLS.md): exact schemas and operation types.
 - [Contributing](CONTRIBUTING.md) · [Security boundaries](SECURITY.md) · [MIT license](LICENSE).
 
-The product page lives in `site/` and can be previewed on localhost. There is no notarized app download or hosted fleet service in this release. Current version: **3.0.0-beta.3**. Independent of Apple Inc.; original upstream work remains credited, including the bundled MIT CachePlus runner.
+The product page lives in `site/` and can be previewed on localhost. There is no notarized app download or hosted fleet service in this release. Current version: **3.0.0-rc.1**. Independent of Apple Inc.; original upstream work remains credited, including the bundled MIT CachePlus runner.
