@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0-beta.3",
+  "version": "3.0.0-rc.1",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -13,8 +13,8 @@
     },
     {
       "path": ".codex-plugin/plugin.json",
-      "bytes": 509,
-      "sha256": "5d7372806d6d602b41c07b692d7bd0c76beb975d89e2348548c8da2dfdf2b74c"
+      "bytes": 507,
+      "sha256": "1de4c7f41ba0bd01b4838a2d081d19c9b597c35a7db932364145830aafacbb72"
     },
     {
       "path": ".gitignore",
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13029,
-      "sha256": "f5353bc12b40fe0d3768b80f615531c1bed25ddb9fd2a04d9da73f54e8a92463"
+      "bytes": 13225,
+      "sha256": "ce74a54704cdcc8a079b97b760a568c750ddf85b4794bbc375ab31f1b77b66be"
     },
     {
       "path": "SECURITY.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "docs/MVP-CHECKLIST.json",
-      "bytes": 1368,
-      "sha256": "040b86d24c2b781046032c68dd33847e346fab29f6fde849a7c3cd508efda79b"
+      "bytes": 1373,
+      "sha256": "c57ded79e7b9e0513380d97214e6d7bdbec1ba6240ed2c1bfca391ff85a5e80b"
     },
     {
       "path": "docs/NATIVE-KIT.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "docs/QUALIFICATION.md",
-      "bytes": 12325,
-      "sha256": "a245e9062535754c75993979bfe2c82dcf2d282e0f134008adc30b52c3345357"
+      "bytes": 12566,
+      "sha256": "aac0ffc7f794176219343bb12f2506fc11c23d685672054e0cb389153c199ac4"
     },
     {
       "path": "docs/RELEASE.md",
@@ -208,8 +208,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 539,
-      "sha256": "2c54bd7c71a977bb516f242d902cb92068a8f7243bab57678a9f3e063b21a122"
+      "bytes": 537,
+      "sha256": "68af50f1a095aaea7275cb9bd74199dedb18c540b4a0c72d687f1aa76cd40931"
     },
     {
       "path": "scripts/benchmark-rebuild.py",
@@ -258,8 +258,8 @@
     },
     {
       "path": "scripts/execution.mjs",
-      "bytes": 22484,
-      "sha256": "dfb87d5344a2f2ec4a6c8f5bfda600d291e6e06983a257f07f86e37ae3ba9ae9"
+      "bytes": 22482,
+      "sha256": "f647f6475d783793b517bbb54d7200cf745c67300390b60fc4f1c9fb031f738b"
     },
     {
       "path": "scripts/guides.mjs",
@@ -358,8 +358,8 @@
     },
     {
       "path": "scripts/v3.mjs",
-      "bytes": 14287,
-      "sha256": "4a2bd655acddd761711031cb2b56b570664e35d1cc4998865c3c4dfedf5ad767"
+      "bytes": 14288,
+      "sha256": "5d7afa141cd80baa5dfcb2620b72156d8fd3bb6e4021c79af6fe0abe3d8df0e0"
     },
     {
       "path": "site/app.js",
@@ -368,8 +368,8 @@
     },
     {
       "path": "site/docs/content.json",
-      "bytes": 59031,
-      "sha256": "ee55e5c9c0da31e015114cd661d935f4fe4694bbba00f771a8905721943dc6e0"
+      "bytes": 59272,
+      "sha256": "ea05dd6c3a053022bea2c103b6b232ce0783fb53ef71ac1fddd7dc827f6d27d1"
     },
     {
       "path": "site/docs/docs.css",
@@ -393,8 +393,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 18904,
-      "sha256": "53ac77d1497c46de2c6c18076ee24354afe53bd5325ce8740ac464054b75db30"
+      "bytes": 18894,
+      "sha256": "762e03c4adebe8756b9332988cf521a28bb6cdbb695f626ec03d09a37d713e1e"
     },
     {
       "path": "site/mark.svg",
@@ -448,8 +448,8 @@
     },
     {
       "path": "skills/ringox/registry.json",
-      "bytes": 2507,
-      "sha256": "94b604c20f080c3d42bd179d4fbb9835ea39a0954dacf49ac0da33a0112abb16"
+      "bytes": 2505,
+      "sha256": "fe94de306fa63a2c9b4cf972e0b48ad5a25e2bbbcee619bf00c1f72961dd4d69"
     },
     {
       "path": "skills/ringox/scripts/workbench.mjs",
